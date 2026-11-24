@@ -1,0 +1,46 @@
+# KakaoAntiAD 기본 탐지 규칙 — 카카오톡 PC 26.10.0.5364 실측 기준 (2026-11-24)
+#
+# %APPDATA%\KakaoAntiAD\rules.toml 에 같은 형식의 파일을 두면 이 내용 대신 사용한다.
+# 카카오톡 업데이트로 창 구조가 바뀌면 그 파일만 고쳐서 대응한다 (재빌드 불필요).
+# 크기·허용 오차는 100% 배율(96 DPI) 기준 픽셀이며, 실행 시 실제 배율로 환산한다.
+# 형식 버전 (프로그램의 RULES_VERSION과 같아야 한다)
+version = 3
+
+[main]
+# 카카오톡 메인 창: 최상위, 소유자 없음, 제목이 아래 접두사로 시작하는 자식 창을 가진다.
+# 창 제목("카카오톡")은 언어 설정에 따라 바뀌므로 판별에 쓰지 않는다.
+process = "KakaoTalk.exe"
+classes = ["EVA_Window_Dblclk"]
+marker_child_prefixes = ["OnlineMainView_"]
+
+[content]
+# 광고 자리만큼 줄어든 콘텐츠 영역 (친구/채팅/더보기, 잠금 모드). 메인 창 하단까지 늘린다.
+title_prefixes = ["OnlineMainView_", "LockModeView_"]
+
+[slot]
+# 메인 창 하단에 비워 둔 광고 자리 (제목 없는 직계 자식 창). 숨긴다.
+classes = ["EVA_ChildWindow"]
+min_height = 40
+max_height = 200
+edge_tolerance = 4
+
+[ad_popup]
+# 광고 자리 위에 겹쳐 뜨는 메인 창 소유 팝업 (Edge WebView2). 숨긴다.
+# 강한 판별: 하위에 marker_class 창이 있고 제목이 marker_titles 중 하나와 정확히 일치 ("MOMENT 광고")
+#            (접두사로 보면 "MOMENTUM ..." 같은 정상 창까지 맞을 수 있어 정확히 일치로 본다)
+# 약한 판별: 하위에 webview_class 창이 있고 위치가 광고 자리와 일치
+# (WebView2는 카톡 내 ChatGPT 등 정상 기능에도 쓰이므로 "WebView2면 숨김"은 오탐이다)
+classes = ["EVA_Window_Dblclk"]
+marker_class = "Chrome_WidgetWin_1"
+marker_titles = ["MOMENT 광고"]
+webview_class = "Chrome_RenderWidgetHostHWND"
+slot_tolerance = 4
+
+[promo]
+# 메인 창 위에 잠깐 떴다 사라지는 프로모션 말풍선 ("판매 오픈! ..."). 숨긴다 (트레이 메뉴로 끌 수 있음).
+# 메인 창 소유, 자식 창 없음, 작은 크기, 메인 창 영역 안, 확장 스타일이 정확히 WS_EX_LAYERED|WS_EX_TOOLWINDOW.
+# (스타일을 "포함"이 아니라 "일치"로 보는 이유: 카톡 자체의 작은 메뉴·알림을 숨기는 오탐을 막기 위해)
+classes = ["EVA_Window_Dblclk"]
+ex_style = 0x00080080
+max_width = 320
+max_height = 80

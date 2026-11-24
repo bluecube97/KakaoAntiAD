@@ -1,0 +1,2040 @@
+{
+  "tool_version": "0.1.0",
+  "captured_at": "2026-11-24T13:57:14",
+  "processes": [
+    {
+      "pid": 38184,
+      "exe_version": "26.10.0.5364",
+      "windows": [
+        {
+          "hwnd": 527424,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524424,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 1378832,
+          "dpi": 96
+        },
+        {
+          "hwnd": 1378832,
+          "class": "EVA_Window",
+          "title": "",
+          "visible": false,
+          "style": 2214592512,
+          "ex_style": 524456,
+          "rect": {
+            "left": -304,
+            "top": 213,
+            "right": -215,
+            "bottom": 246
+          },
+          "client": {
+            "left": -304,
+            "top": 213,
+            "right": -215,
+            "bottom": 246
+          },
+          "owner": 0,
+          "dpi": 96
+        },
+        {
+          "hwnd": 985028,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 532324,
+          "dpi": 96
+        },
+        {
+          "hwnd": 4399244,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 1443748,
+          "dpi": 96
+        },
+        {
+          "hwnd": 1443748,
+          "class": "EVA_Window_Dblclk",
+          "title": "",
+          "visible": false,
+          "style": 2248409088,
+          "ex_style": 256,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 532324,
+          "dpi": 96
+        },
+        {
+          "hwnd": 1116234,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 2368764,
+          "dpi": 96
+        },
+        {
+          "hwnd": 1842942,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 2368764,
+          "dpi": 96
+        },
+        {
+          "hwnd": 1842948,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 2368764,
+          "dpi": 96
+        },
+        {
+          "hwnd": 2368764,
+          "class": "EVA_Window_Dblclk",
+          "title": "",
+          "visible": false,
+          "style": 2248409088,
+          "ex_style": 256,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 532324,
+          "dpi": 96,
+          "children": [
+            {
+              "hwnd": 3024278,
+              "class": "EVA_VH_ListControl_Dblclk",
+              "title": "",
+              "visible": true,
+              "style": 1375797248,
+              "ex_style": 0,
+              "rect": {
+                "left": 1,
+                "top": 9,
+                "right": 255,
+                "bottom": 9
+              },
+              "client": {
+                "left": 1,
+                "top": 9,
+                "right": 255,
+                "bottom": 9
+              },
+              "owner": 0,
+              "dpi": 0,
+              "children": [
+                {
+                  "hwnd": 5640324,
+                  "class": "_EVA_CustomScrollCtrl",
+                  "title": "",
+                  "visible": true,
+                  "style": 1342177281,
+                  "ex_style": 0,
+                  "rect": {
+                    "left": 241,
+                    "top": 9,
+                    "right": 255,
+                    "bottom": 9
+                  },
+                  "client": {
+                    "left": 241,
+                    "top": 9,
+                    "right": 255,
+                    "bottom": 9
+                  },
+                  "owner": 0,
+                  "dpi": 0
+                }
+              ]
+            },
+            {
+              "hwnd": 1842952,
+              "class": "EVA_VH_ListControl_Dblclk",
+              "title": "",
+              "visible": false,
+              "style": 1107361792,
+              "ex_style": 0,
+              "rect": {
+                "left": 0,
+                "top": 0,
+                "right": 50,
+                "bottom": 50
+              },
+              "client": {
+                "left": 0,
+                "top": 0,
+                "right": 50,
+                "bottom": 50
+              },
+              "owner": 0,
+              "dpi": 0,
+              "children": [
+                {
+                  "hwnd": 1842944,
+                  "class": "_EVA_CustomScrollCtrl",
+                  "title": "",
+                  "visible": false,
+                  "style": 1073741825,
+                  "ex_style": 0,
+                  "rect": {
+                    "left": 36,
+                    "top": 0,
+                    "right": 50,
+                    "bottom": 50
+                  },
+                  "client": {
+                    "left": 36,
+                    "top": 0,
+                    "right": 50,
+                    "bottom": 50
+                  },
+                  "owner": 0,
+                  "dpi": 0
+                }
+              ]
+            },
+            {
+              "hwnd": 597906,
+              "class": "Edit",
+              "title": "",
+              "visible": true,
+              "style": 1442840704,
+              "ex_style": 0,
+              "rect": {
+                "left": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0
+              },
+              "client": {
+                "left": 0,
+                "top": 0,
+                "right": 0,
+                "bottom": 0
+              },
+              "owner": 0,
+              "dpi": 0
+            }
+          ]
+        },
+        {
+          "hwnd": 5577782,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 532324,
+          "dpi": 96
+        },
+        {
+          "hwnd": 532324,
+          "class": "EVA_Window_Dblclk",
+          "title": "[redacted]",
+          "visible": false,
+          "style": 2249129984,
+          "ex_style": 272,
+          "rect": {
+            "left": -687,
+            "top": 115,
+            "right": -307,
+            "bottom": 755
+          },
+          "client": {
+            "left": -687,
+            "top": 115,
+            "right": -307,
+            "bottom": 755
+          },
+          "owner": 0,
+          "dpi": 96,
+          "children": [
+            {
+              "hwnd": 728850,
+              "class": "RICHEDIT50W",
+              "title": "",
+              "visible": true,
+              "style": 1442877508,
+              "ex_style": 4,
+              "rect": {
+                "left": -673,
+                "top": 647,
+                "right": -308,
+                "bottom": 708
+              },
+              "client": {
+                "left": -673,
+                "top": 647,
+                "right": -308,
+                "bottom": 708
+              },
+              "owner": 0,
+              "dpi": 0
+            },
+            {
+              "hwnd": 2237366,
+              "class": "EVA_VH_ListControl_Dblclk",
+              "title": "",
+              "visible": true,
+              "style": 1375797248,
+              "ex_style": 0,
+              "rect": {
+                "left": -686,
+                "top": 204,
+                "right": -308,
+                "bottom": 637
+              },
+              "client": {
+                "left": -686,
+                "top": 204,
+                "right": -308,
+                "bottom": 637
+              },
+              "owner": 0,
+              "dpi": 0,
+              "children": [
+                {
+                  "hwnd": 3285986,
+                  "class": "_EVA_CustomScrollCtrl",
+                  "title": "",
+                  "visible": true,
+                  "style": 1342177281,
+                  "ex_style": 0,
+                  "rect": {
+                    "left": -322,
+                    "top": 204,
+                    "right": -308,
+                    "bottom": 637
+                  },
+                  "client": {
+                    "left": -322,
+                    "top": 204,
+                    "right": -308,
+                    "bottom": 637
+                  },
+                  "owner": 0,
+                  "dpi": 0
+                }
+              ]
+            },
+            {
+              "hwnd": 4201248,
+              "class": "Edit",
+              "title": "",
+              "visible": true,
+              "style": 1442840704,
+              "ex_style": 0,
+              "rect": {
+                "left": -687,
+                "top": 115,
+                "right": -687,
+                "bottom": 115
+              },
+              "client": {
+                "left": -687,
+                "top": 115,
+                "right": -687,
+                "bottom": 115
+              },
+              "owner": 0,
+              "dpi": 0
+            }
+          ]
+        },
+        {
+          "hwnd": 133794,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": -484,
+            "top": 255,
+            "right": -447,
+            "bottom": 275
+          },
+          "client": {
+            "left": -484,
+            "top": 255,
+            "right": -447,
+            "bottom": 275
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 16916896,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 401202,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 920202,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": -271,
+            "top": 175,
+            "right": -173,
+            "bottom": 195
+          },
+          "client": {
+            "left": -271,
+            "top": 175,
+            "right": -173,
+            "bottom": 195
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 133848,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 1704,
+            "top": 134,
+            "right": 1753,
+            "bottom": 154
+          },
+          "client": {
+            "left": 1704,
+            "top": 134,
+            "right": 1753,
+            "bottom": 154
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 133806,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 461342,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 1726,
+            "top": 139,
+            "right": 1775,
+            "bottom": 159
+          },
+          "client": {
+            "left": 1726,
+            "top": 139,
+            "right": 1775,
+            "bottom": 159
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 526924,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 133784,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 3344822,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 133830,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 133460,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 330170,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 788446,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 859538,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 466758,
+          "dpi": 96
+        },
+        {
+          "hwnd": 9904128,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 466758,
+          "dpi": 96
+        },
+        {
+          "hwnd": 25436260,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 466758,
+          "dpi": 96
+        },
+        {
+          "hwnd": 401268,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 466758,
+          "dpi": 96
+        },
+        {
+          "hwnd": 466758,
+          "class": "EVA_Window_Dblclk",
+          "title": "",
+          "visible": true,
+          "style": 2516582400,
+          "ex_style": 0,
+          "rect": {
+            "left": -538,
+            "top": 652,
+            "right": -148,
+            "bottom": 752
+          },
+          "client": {
+            "left": -538,
+            "top": 652,
+            "right": -148,
+            "bottom": 752
+          },
+          "owner": 657960,
+          "dpi": 96,
+          "children": [
+            {
+              "hwnd": 597708,
+              "class": "Afx:00400000:0",
+              "title": "",
+              "visible": true,
+              "style": 1342177280,
+              "ex_style": 36,
+              "rect": {
+                "left": -538,
+                "top": 748,
+                "right": -148,
+                "bottom": 752
+              },
+              "client": {
+                "left": -538,
+                "top": 748,
+                "right": -148,
+                "bottom": 752
+              },
+              "owner": 0,
+              "dpi": 0
+            },
+            {
+              "hwnd": 11018094,
+              "class": "Afx:00400000:0",
+              "title": "",
+              "visible": true,
+              "style": 1342177280,
+              "ex_style": 36,
+              "rect": {
+                "left": -152,
+                "top": 652,
+                "right": -148,
+                "bottom": 748
+              },
+              "client": {
+                "left": -152,
+                "top": 652,
+                "right": -148,
+                "bottom": 748
+              },
+              "owner": 0,
+              "dpi": 0
+            },
+            {
+              "hwnd": 991140,
+              "class": "Afx:00400000:0",
+              "title": "",
+              "visible": true,
+              "style": 1342177280,
+              "ex_style": 36,
+              "rect": {
+                "left": -538,
+                "top": 652,
+                "right": -534,
+                "bottom": 748
+              },
+              "client": {
+                "left": -538,
+                "top": 652,
+                "right": -534,
+                "bottom": 748
+              },
+              "owner": 0,
+              "dpi": 0
+            },
+            {
+              "hwnd": 401216,
+              "class": "EVA_ChildWindow",
+              "title": "",
+              "visible": true,
+              "style": 1442840576,
+              "ex_style": 0,
+              "rect": {
+                "left": -538,
+                "top": 652,
+                "right": -148,
+                "bottom": 752
+              },
+              "client": {
+                "left": -538,
+                "top": 652,
+                "right": -148,
+                "bottom": 752
+              },
+              "owner": 0,
+              "dpi": 0,
+              "children": [
+                {
+                  "hwnd": 663432,
+                  "class": "EVA_ChildWindow",
+                  "title": "",
+                  "visible": true,
+                  "style": 1442840576,
+                  "ex_style": 0,
+                  "rect": {
+                    "left": -538,
+                    "top": 652,
+                    "right": -148,
+                    "bottom": 752
+                  },
+                  "client": {
+                    "left": -538,
+                    "top": 652,
+                    "right": -148,
+                    "bottom": 752
+                  },
+                  "owner": 0,
+                  "dpi": 0,
+                  "children": [
+                    {
+                      "hwnd": 2434582,
+                      "class": "EVA_ChildWindow",
+                      "title": "",
+                      "visible": true,
+                      "style": 1442840576,
+                      "ex_style": 0,
+                      "rect": {
+                        "left": -538,
+                        "top": 652,
+                        "right": -148,
+                        "bottom": 752
+                      },
+                      "client": {
+                        "left": -538,
+                        "top": 652,
+                        "right": -148,
+                        "bottom": 752
+                      },
+                      "owner": 0,
+                      "dpi": 0,
+                      "children": [
+                        {
+                          "hwnd": 532348,
+                          "class": "Chrome_WidgetWin_0",
+                          "title": "",
+                          "visible": true,
+                          "style": 1442906112,
+                          "ex_style": 0,
+                          "rect": {
+                            "left": -538,
+                            "top": 652,
+                            "right": -148,
+                            "bottom": 752
+                          },
+                          "client": {
+                            "left": -538,
+                            "top": 652,
+                            "right": -148,
+                            "bottom": 752
+                          },
+                          "owner": 0,
+                          "dpi": 0,
+                          "children": [
+                            {
+                              "hwnd": 722818,
+                              "class": "Chrome_WidgetWin_1",
+                              "title": "MOMENT 광고",
+                              "visible": true,
+                              "style": 1442840576,
+                              "ex_style": 2097152,
+                              "rect": {
+                                "left": -538,
+                                "top": 652,
+                                "right": -148,
+                                "bottom": 752
+                              },
+                              "client": {
+                                "left": -538,
+                                "top": 652,
+                                "right": -148,
+                                "bottom": 752
+                              },
+                              "owner": 0,
+                              "dpi": 0,
+                              "children": [
+                                {
+                                  "hwnd": 794488,
+                                  "class": "Chrome_RenderWidgetHostHWND",
+                                  "title": "Chrome Legacy Window",
+                                  "visible": true,
+                                  "style": 1445986304,
+                                  "ex_style": 32,
+                                  "rect": {
+                                    "left": -538,
+                                    "top": 652,
+                                    "right": -148,
+                                    "bottom": 752
+                                  },
+                                  "client": {
+                                    "left": -538,
+                                    "top": 652,
+                                    "right": -148,
+                                    "bottom": 752
+                                  },
+                                  "owner": 0,
+                                  "dpi": 0
+                                },
+                                {
+                                  "hwnd": 2695494,
+                                  "class": "Intermediate D3D Window",
+                                  "title": "",
+                                  "visible": true,
+                                  "style": 1543503872,
+                                  "ex_style": 2621476,
+                                  "rect": {
+                                    "left": -538,
+                                    "top": 652,
+                                    "right": -148,
+                                    "bottom": 752
+                                  },
+                                  "client": {
+                                    "left": -538,
+                                    "top": 652,
+                                    "right": -148,
+                                    "bottom": 752
+                                  },
+                                  "owner": 0,
+                                  "dpi": 0
+                                }
+                              ]
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "hwnd": 657960,
+          "class": "EVA_Window_Dblclk",
+          "title": "카카오톡",
+          "visible": true,
+          "style": 2517565440,
+          "ex_style": 262400,
+          "rect": {
+            "left": -539,
+            "top": 103,
+            "right": -147,
+            "bottom": 753
+          },
+          "client": {
+            "left": -539,
+            "top": 103,
+            "right": -147,
+            "bottom": 753
+          },
+          "owner": 0,
+          "dpi": 96,
+          "children": [
+            {
+              "hwnd": 199212,
+              "class": "EVA_ChildWindow",
+              "title": "OnlineMainView_0x00030a2c",
+              "visible": false,
+              "style": 1308622848,
+              "ex_style": 0,
+              "rect": {
+                "left": -538,
+                "top": 104,
+                "right": -148,
+                "bottom": 651
+              },
+              "client": {
+                "left": -538,
+                "top": 104,
+                "right": -148,
+                "bottom": 651
+              },
+              "owner": 0,
+              "dpi": 0,
+              "children": [
+                {
+                  "hwnd": 264722,
+                  "class": "EVA_Window",
+                  "title": "ContactListView_0x00040a12",
+                  "visible": false,
+                  "style": 1308622848,
+                  "ex_style": 0,
+                  "rect": {
+                    "left": -473,
+                    "top": 104,
+                    "right": -148,
+                    "bottom": 621
+                  },
+                  "client": {
+                    "left": -473,
+                    "top": 104,
+                    "right": -148,
+                    "bottom": 621
+                  },
+                  "owner": 0,
+                  "dpi": 0,
+                  "children": [
+                    {
+                      "hwnd": 592182,
+                      "class": "EVA_VH_ListControl_Dblclk",
+                      "title": "SearchListCtrl_0x00090936",
+                      "visible": false,
+                      "style": 1241579520,
+                      "ex_style": 0,
+                      "rect": {
+                        "left": -473,
+                        "top": 104,
+                        "right": -423,
+                        "bottom": 154
+                      },
+                      "client": {
+                        "left": -473,
+                        "top": 104,
+                        "right": -423,
+                        "bottom": 154
+                      },
+                      "owner": 0,
+                      "dpi": 0,
+                      "children": [
+                        {
+                          "hwnd": 133138,
+                          "class": "_EVA_CustomScrollCtrl",
+                          "title": "",
+                          "visible": true,
+                          "style": 1476395009,
+                          "ex_style": 0,
+                          "rect": {
+                            "left": -473,
+                            "top": 104,
+                            "right": -473,
+                            "bottom": 104
+                          },
+                          "client": {
+                            "left": -473,
+                            "top": 104,
+                            "right": -473,
+                            "bottom": 104
+                          },
+                          "owner": 0,
+                          "dpi": 0
+                        }
+                      ]
+                    },
+                    {
+                      "hwnd": 198652,
+                      "class": "EVA_VH_ListControl_Dblclk",
+                      "title": "ContactListCtrl_0x000307fc",
+                      "visible": true,
+                      "style": 1510014976,
+                      "ex_style": 0,
+                      "rect": {
+                        "left": -473,
+                        "top": 149,
+                        "right": -148,
+                        "bottom": 621
+                      },
+                      "client": {
+                        "left": -473,
+                        "top": 149,
+                        "right": -148,
+                        "bottom": 621
+                      },
+                      "owner": 0,
+                      "dpi": 0,
+                      "children": [
+                        {
+                          "hwnd": 264774,
+                          "class": "_EVA_CustomScrollCtrl",
+                          "title": "",
+                          "visible": true,
+                          "style": 1476395009,
+                          "ex_style": 0,
+                          "rect": {
+                            "left": -162,
+                            "top": 149,
+                            "right": -148,
+                            "bottom": 621
+                          },
+                          "client": {
+                            "left": -162,
+                            "top": 149,
+                            "right": -148,
+                            "bottom": 621
+                          },
+                          "owner": 0,
+                          "dpi": 0
+                        },
+                        {
+                          "hwnd": 4989952,
+                          "class": "EVA_ChildWindow",
+                          "title": "",
+                          "visible": true,
+                          "style": 1577058304,
+                          "ex_style": 0,
+                          "rect": {
+                            "left": -473,
+                            "top": 259,
+                            "right": -162,
+                            "bottom": 339
+                          },
+                          "client": {
+                            "left": -473,
+                            "top": 259,
+                            "right": -162,
+                            "bottom": 339
+                          },
+                          "owner": 0,
+                          "dpi": 0,
+                          "children": [
+                            {
+                              "hwnd": 7544752,
+                              "class": "_EVA_CustomScrollCtrl",
+                              "title": "",
+                              "visible": true,
+                              "style": 1342177280,
+                              "ex_style": 0,
+                              "rect": {
+                                "left": -473,
+                                "top": 339,
+                                "right": -162,
+                                "bottom": 339
+                              },
+                              "client": {
+                                "left": -473,
+                                "top": 339,
+                                "right": -162,
+                                "bottom": 339
+                              },
+                              "owner": 0,
+                              "dpi": 0
+                            }
+                          ]
+                        }
+                      ]
+                    },
+                    {
+                      "hwnd": 264888,
+                      "class": "Edit",
+                      "title": "",
+                      "visible": true,
+                      "style": 1577058432,
+                      "ex_style": 0,
+                      "rect": {
+                        "left": -473,
+                        "top": 104,
+                        "right": -473,
+                        "bottom": 104
+                      },
+                      "client": {
+                        "left": -473,
+                        "top": 104,
+                        "right": -473,
+                        "bottom": 104
+                      },
+                      "owner": 0,
+                      "dpi": 0
+                    }
+                  ]
+                },
+                {
+                  "hwnd": 199362,
+                  "class": "EVA_Window",
+                  "title": "ChatRoomListView_0x00030ac2",
+                  "visible": true,
+                  "style": 1509949440,
+                  "ex_style": 0,
+                  "rect": {
+                    "left": -473,
+                    "top": 104,
+                    "right": -148,
+                    "bottom": 651
+                  },
+                  "client": {
+                    "left": -473,
+                    "top": 104,
+                    "right": -148,
+                    "bottom": 651
+                  },
+                  "owner": 0,
+                  "dpi": 0,
+                  "children": [
+                    {
+                      "hwnd": 3017148,
+                      "class": "EVA_Window_Dblclk",
+                      "title": "",
+                      "visible": true,
+                      "style": 1509949440,
+                      "ex_style": 0,
+                      "rect": {
+                        "left": -473,
+                        "top": 149,
+                        "right": -148,
+                        "bottom": 189
+                      },
+                      "client": {
+                        "left": -473,
+                        "top": 149,
+                        "right": -148,
+                        "bottom": 189
+                      },
+                      "owner": 0,
+                      "dpi": 0,
+                      "children": [
+                        {
+                          "hwnd": 133786,
+                          "class": "_EVA_CustomScrollCtrl",
+                          "title": "",
+                          "visible": true,
+                          "style": 1342177280,
+                          "ex_style": 0,
+                          "rect": {
+                            "left": -473,
+                            "top": 189,
+                            "right": -148,
+                            "bottom": 189
+                          },
+                          "client": {
+                            "left": -473,
+                            "top": 189,
+                            "right": -148,
+                            "bottom": 189
+                          },
+                          "owner": 0,
+                          "dpi": 0
+                        }
+                      ]
+                    },
+                    {
+                      "hwnd": 133832,
+                      "class": "EVA_VH_ListControl_Dblclk",
+                      "title": "ChatRoomListCtrl_0x00020ac8",
+                      "visible": true,
+                      "style": 1375797248,
+                      "ex_style": 0,
+                      "rect": {
+                        "left": -473,
+                        "top": 189,
+                        "right": -148,
+                        "bottom": 651
+                      },
+                      "client": {
+                        "left": -473,
+                        "top": 189,
+                        "right": -148,
+                        "bottom": 651
+                      },
+                      "owner": 0,
+                      "dpi": 0,
+                      "children": [
+                        {
+                          "hwnd": 199370,
+                          "class": "_EVA_CustomScrollCtrl",
+                          "title": "",
+                          "visible": true,
+                          "style": 1342177281,
+                          "ex_style": 0,
+                          "rect": {
+                            "left": -162,
+                            "top": 189,
+                            "right": -148,
+                            "bottom": 651
+                          },
+                          "client": {
+                            "left": -162,
+                            "top": 189,
+                            "right": -148,
+                            "bottom": 651
+                          },
+                          "owner": 0,
+                          "dpi": 0
+                        }
+                      ]
+                    },
+                    {
+                      "hwnd": 133838,
+                      "class": "EVA_VH_ListControl_Dblclk",
+                      "title": "SearchListCtrl_0x00020ace",
+                      "visible": false,
+                      "style": 1107361792,
+                      "ex_style": 0,
+                      "rect": {
+                        "left": -473,
+                        "top": 104,
+                        "right": -373,
+                        "bottom": 204
+                      },
+                      "client": {
+                        "left": -473,
+                        "top": 104,
+                        "right": -373,
+                        "bottom": 204
+                      },
+                      "owner": 0,
+                      "dpi": 0,
+                      "children": [
+                        {
+                          "hwnd": 1116796,
+                          "class": "_EVA_CustomScrollCtrl",
+                          "title": "",
+                          "visible": true,
+                          "style": 1342177281,
+                          "ex_style": 0,
+                          "rect": {
+                            "left": -473,
+                            "top": 104,
+                            "right": -473,
+                            "bottom": 104
+                          },
+                          "client": {
+                            "left": -473,
+                            "top": 104,
+                            "right": -473,
+                            "bottom": 104
+                          },
+                          "owner": 0,
+                          "dpi": 0
+                        }
+                      ]
+                    },
+                    {
+                      "hwnd": 264750,
+                      "class": "Edit",
+                      "title": "",
+                      "visible": false,
+                      "style": 1308622976,
+                      "ex_style": 0,
+                      "rect": {
+                        "left": -473,
+                        "top": 104,
+                        "right": -473,
+                        "bottom": 104
+                      },
+                      "client": {
+                        "left": -473,
+                        "top": 104,
+                        "right": -473,
+                        "bottom": 104
+                      },
+                      "owner": 0,
+                      "dpi": 0
+                    }
+                  ]
+                },
+                {
+                  "hwnd": 723376,
+                  "class": "EVA_Window",
+                  "title": "MoreView_0x000b09b0",
+                  "visible": false,
+                  "style": 1207959552,
+                  "ex_style": 0,
+                  "rect": {
+                    "left": -538,
+                    "top": 104,
+                    "right": -538,
+                    "bottom": 104
+                  },
+                  "client": {
+                    "left": -538,
+                    "top": 104,
+                    "right": -538,
+                    "bottom": 104
+                  },
+                  "owner": 0,
+                  "dpi": 0,
+                  "children": [
+                    {
+                      "hwnd": 133782,
+                      "class": "_EVA_CustomScrollCtrl",
+                      "title": "",
+                      "visible": true,
+                      "style": 1342177281,
+                      "ex_style": 0,
+                      "rect": {
+                        "left": -538,
+                        "top": 104,
+                        "right": -538,
+                        "bottom": 104
+                      },
+                      "client": {
+                        "left": -538,
+                        "top": 104,
+                        "right": -538,
+                        "bottom": 104
+                      },
+                      "owner": 0,
+                      "dpi": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "hwnd": 133792,
+              "class": "EVA_ChildWindow_Dblclk",
+              "title": "LockModeView_0x00020aa0",
+              "visible": true,
+              "style": 1375731712,
+              "ex_style": 0,
+              "rect": {
+                "left": -538,
+                "top": 104,
+                "right": -148,
+                "bottom": 651
+              },
+              "client": {
+                "left": -538,
+                "top": 104,
+                "right": -148,
+                "bottom": 651
+              },
+              "owner": 0,
+              "dpi": 0,
+              "children": [
+                {
+                  "hwnd": 330412,
+                  "class": "EVA_ChildWindow",
+                  "title": "",
+                  "visible": true,
+                  "style": 1375731712,
+                  "ex_style": 0,
+                  "rect": {
+                    "left": -538,
+                    "top": 378,
+                    "right": -148,
+                    "bottom": 611
+                  },
+                  "client": {
+                    "left": -538,
+                    "top": 378,
+                    "right": -148,
+                    "bottom": 611
+                  },
+                  "owner": 0,
+                  "dpi": 0,
+                  "children": [
+                    {
+                      "hwnd": 133800,
+                      "class": "Edit",
+                      "title": "",
+                      "visible": true,
+                      "style": 1442848928,
+                      "ex_style": 0,
+                      "rect": {
+                        "left": -405,
+                        "top": 391,
+                        "right": -377,
+                        "bottom": 416
+                      },
+                      "client": {
+                        "left": -405,
+                        "top": 391,
+                        "right": -377,
+                        "bottom": 416
+                      },
+                      "owner": 0,
+                      "dpi": 0
+                    },
+                    {
+                      "hwnd": 592446,
+                      "class": "Edit",
+                      "title": "",
+                      "visible": true,
+                      "style": 1577066656,
+                      "ex_style": 0,
+                      "rect": {
+                        "left": -373,
+                        "top": 391,
+                        "right": -345,
+                        "bottom": 416
+                      },
+                      "client": {
+                        "left": -373,
+                        "top": 391,
+                        "right": -345,
+                        "bottom": 416
+                      },
+                      "owner": 0,
+                      "dpi": 0
+                    },
+                    {
+                      "hwnd": 199314,
+                      "class": "Edit",
+                      "title": "",
+                      "visible": true,
+                      "style": 1577066656,
+                      "ex_style": 0,
+                      "rect": {
+                        "left": -341,
+                        "top": 391,
+                        "right": -313,
+                        "bottom": 416
+                      },
+                      "client": {
+                        "left": -341,
+                        "top": 391,
+                        "right": -313,
+                        "bottom": 416
+                      },
+                      "owner": 0,
+                      "dpi": 0
+                    },
+                    {
+                      "hwnd": 133844,
+                      "class": "Edit",
+                      "title": "",
+                      "visible": true,
+                      "style": 1577066656,
+                      "ex_style": 0,
+                      "rect": {
+                        "left": -309,
+                        "top": 391,
+                        "right": -281,
+                        "bottom": 416
+                      },
+                      "client": {
+                        "left": -309,
+                        "top": 391,
+                        "right": -281,
+                        "bottom": 416
+                      },
+                      "owner": 0,
+                      "dpi": 0
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "hwnd": 466814,
+              "class": "EVA_ChildWindow",
+              "title": "",
+              "visible": true,
+              "style": 1375731712,
+              "ex_style": 0,
+              "rect": {
+                "left": -538,
+                "top": 652,
+                "right": -148,
+                "bottom": 752
+              },
+              "client": {
+                "left": -538,
+                "top": 652,
+                "right": -148,
+                "bottom": 752
+              },
+              "owner": 0,
+              "dpi": 0
+            }
+          ]
+        },
+        {
+          "hwnd": 401266,
+          "class": "_eva_Win32Timer_WinClass",
+          "title": "_eva_Win32Timer_Window",
+          "visible": false,
+          "style": 2214592512,
+          "ex_style": 0,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 0,
+          "dpi": 96
+        },
+        {
+          "hwnd": 401206,
+          "class": "_eva_Win32Timer_WinClass",
+          "title": "_eva_Win32Timer_Window",
+          "visible": false,
+          "style": 2214592512,
+          "ex_style": 0,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 0,
+          "dpi": 96
+        },
+        {
+          "hwnd": 4464412,
+          "class": "_eva_Win32Timer_WinClass",
+          "title": "_eva_Win32Timer_Window",
+          "visible": false,
+          "style": 2214592512,
+          "ex_style": 0,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 0,
+          "dpi": 96
+        },
+        {
+          "hwnd": 3017062,
+          "class": "FilterGraphWindow",
+          "title": "ActiveMovie Window",
+          "visible": false,
+          "style": 80674816,
+          "ex_style": 256,
+          "rect": {
+            "left": 182,
+            "top": 182,
+            "right": 502,
+            "bottom": 422
+          },
+          "client": {
+            "left": 190,
+            "top": 213,
+            "right": 494,
+            "bottom": 414
+          },
+          "owner": 0,
+          "dpi": 96
+        },
+        {
+          "hwnd": 133850,
+          "class": "SIMPLE00400000",
+          "title": "",
+          "visible": false,
+          "style": 2214592512,
+          "ex_style": 0,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 0,
+          "dpi": 96
+        },
+        {
+          "hwnd": 133796,
+          "class": "_eva_Win32Timer_WinClass",
+          "title": "_eva_Win32Timer_Window",
+          "visible": false,
+          "style": 2214592512,
+          "ex_style": 0,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 0,
+          "dpi": 96
+        },
+        {
+          "hwnd": 133100,
+          "class": "tooltips_class32",
+          "title": "",
+          "visible": false,
+          "style": 2214592513,
+          "ex_style": 524416,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 330238,
+          "dpi": 96
+        },
+        {
+          "hwnd": 330238,
+          "class": "EVA_Window_Dblclk",
+          "title": "",
+          "visible": false,
+          "style": 2248146944,
+          "ex_style": 0,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 0,
+          "dpi": 96
+        },
+        {
+          "hwnd": 264674,
+          "class": "GDI+ Hook Window Class",
+          "title": "GDI+ Window (KakaoTalk.exe)",
+          "visible": false,
+          "style": 2214592512,
+          "ex_style": 0,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 1,
+            "bottom": 1
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 1,
+            "bottom": 1
+          },
+          "owner": 0,
+          "dpi": 96
+        },
+        {
+          "hwnd": 133798,
+          "class": "MSCTFIME UI",
+          "title": "MSCTFIME UI",
+          "visible": false,
+          "style": 2348810240,
+          "ex_style": 0,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 199268,
+          "dpi": 96
+        },
+        {
+          "hwnd": 199268,
+          "class": "IME",
+          "title": "Default IME",
+          "visible": false,
+          "style": 2348810240,
+          "ex_style": 0,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 657960,
+          "dpi": 96
+        },
+        {
+          "hwnd": 2886358,
+          "class": "IME",
+          "title": "Default IME",
+          "visible": false,
+          "style": 2348810240,
+          "ex_style": 0,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 3017062,
+          "dpi": 96
+        },
+        {
+          "hwnd": 133852,
+          "class": "IME",
+          "title": "Default IME",
+          "visible": false,
+          "style": 2348810240,
+          "ex_style": 0,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 133850,
+          "dpi": 96
+        },
+        {
+          "hwnd": 330180,
+          "class": "IME",
+          "title": "Default IME",
+          "visible": false,
+          "style": 2348810240,
+          "ex_style": 0,
+          "rect": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "client": {
+            "left": 0,
+            "top": 0,
+            "right": 0,
+            "bottom": 0
+          },
+          "owner": 264674,
+          "dpi": 96
+        }
+      ]
+    }
+  ]
+}

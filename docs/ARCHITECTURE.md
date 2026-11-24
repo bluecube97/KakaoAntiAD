@@ -2,19 +2,20 @@
 
 > 상태: **설계 확정 (2026-11-24)** · PC Phase 1 구현 완료 (§10)
 > 범위: **PC(Windows) + Android**, 개인 사용 · iOS는 범위 제외
+> 변경 (2026-11-24): Android 방식을 DNS 필터에서 **접근성 덮개**로 바꿨다. 0단계 실측에서 DNS로는 광고 칸을 없앨 수 없었다(§6.1, §6.2).
 
 ## 1. 목표와 원칙
 
 | 목표 | 설명 |
 |---|---|
 | PC 카톡 광고 제거 | 채팅/친구 목록 하단 배너와 프로모션 말풍선을 숨기고, 비어 있는 자리를 콘텐츠 영역으로 채운다 |
-| Android 카톡 광고 차단 | 카카오톡 앱의 DNS 질의만 걸러서 광고 도메인을 막는다 (다른 앱에는 영향 없음) |
+| Android 카톡 광고 가리기 | 카카오톡 화면의 광고 칸을 접근성 서비스로 찾아 덮개로 가린다. 빈 칸은 남는다 (다른 앱에는 영향 없음) |
 | 업데이트에 강할 것 | 카톡이 업데이트되어 UI 구조가 바뀌면 코드를 다시 빌드하지 않고 **규칙 파일만 고쳐서** 대응한다 |
 
 **원칙: 카카오톡 바이너리를 건드리지 않는다.**
 바이너리 패치, DLL 인젝션, APK 리패키징, 루팅 전용 기능은 만들지 않는다.
 - 이유: 약관 위반 소지, 무결성 검사·백신 오탐 위험, 카톡 업데이트 때마다 깨지는 구조.
-- 대신 PC는 **외부에서 창을 조작**하고(공개 Win32 API만 사용), Android는 **DNS 필터**를 쓴다.
+- 대신 PC는 **외부에서 창을 조작**하고(공개 Win32 API만 사용), Android는 **접근성 서비스로 화면 구조를 읽어 광고 칸 위에 덮개를 띄운다**(공개 접근성 API만 사용).
 
 ---
 
@@ -66,7 +67,7 @@
 | 플랫폼 | 가능한 수단 | 불가능/비권장 |
 |---|---|---|
 | Windows | 외부 창 조작(Win32), hosts 파일 | 인젝션·패치 (원칙상 제외) |
-| Android | `VpnService` 기반 로컬 DNS 필터 앱 | 다른 앱 화면 조작. **Play 스토어 배포 불가**(다른 앱 광고 방해 금지 정책) → APK 직접 설치 (개인 사용이라 문제없음) |
+| Android | 접근성 서비스(다른 앱 화면 구조 읽기) + 접근성 덮개 창. `VpnService` DNS 필터는 가능하지만 광고 칸 제거에는 효과 없음(§6.1) | 다른 앱 뷰의 크기 변경·숨김. **Play 스토어 배포 불가**(다른 앱 광고 방해 금지 정책) → APK 직접 설치 (개인 사용이라 문제없음) |
 
 ---
 
@@ -107,25 +108,36 @@ C++와 같은 수준으로 Win32를 직접 다루면서 메모리 안전성과 �
 - 트레이는 이미 갖고 있는 메시지 루프 위에 `Shell_NotifyIcon` + `TrackPopupMenu`로 직접 구현한다. 별도 GUI 프레임워크는 쓰지 않는다.
 - 빌드 대상은 `x86_64-pc-windows-msvc`이고, C 런타임은 정적 링크(`+crt-static`)해서 재배포 패키지 없이 실행되게 한다.
 
-### 3.2 Android — **Kotlin + `VpnService`**
+### 3.2 Android — **Kotlin + `AccessibilityService`** (2026-11-24 변경)
+
+**수단**
 
 | 후보 | 판정 | 이유 |
 |---|---|---|
-| **Kotlin (네이티브)** | **채택** | `VpnService`는 Android 프레임워크 API다. 공식 언어로 직접 다루는 것이 가장 단순하다 |
-| Flutter / React Native | 탈락 | VPN 서비스와 패킷 처리는 어차피 네이티브(Kotlin)로 써야 한다. 크로스플랫폼 층은 덧붙는 짐일 뿐이다 |
-| Kotlin + Rust 코어(JNI) | 탈락 | PC와 공유할 로직이 차단 목록뿐이다. 차단 목록은 데이터 파일로 공유하면 충분하다 |
+| **접근성 서비스 + 접근성 덮개 창** | **채택** | 다른 앱의 화면 구조(뷰 ID·문구·위치)를 공개 API로 읽을 수 있는 유일한 수단이다. 덮개 창(`TYPE_ACCESSIBILITY_OVERLAY`)은 별도 권한 없이 띄울 수 있다. 빈 칸은 남는다 |
+| `VpnService` DNS 필터 | 탈락 | 0단계 실측에서 광고·추적 도메인 20개를 막아도 광고 칸이 남았다(§6.1) |
+| 목록 자동 스크롤로 광고 밀어내기 | 탈락 | 제목줄이 먼저 접히고, 탭을 오가면 목록이 맨 위로 돌아온다(§6.2 실측) |
+| '광고 정보 › 관심 없음' 자동 누르기 | 탈락 | 숨기기 메뉴가 없다. 사용자 계정으로 피드백을 반복해 보내게 된다 |
 
-- **UI**: Jetpack Compose. 화면은 하나다(켜기/끄기, 상태, 최근 차단 기록).
-- **비동기**: Kotlin Coroutines (tun 읽기/쓰기 루프).
-- **빌드**: Gradle Kotlin DSL + Version Catalog. minSdk 26, targetSdk 최신.
-- **패킷 처리**: IP/UDP/DNS 파서를 직접 구현한다(약 300줄). 외부 네트워크 라이브러리는 쓰지 않는다. 필요한 것은 질의 이름을 읽고 응답 하나를 만드는 일뿐이다.
+**언어**
+
+| 후보 | 판정 | 이유 |
+|---|---|---|
+| **Kotlin (네이티브)** | **채택** | `AccessibilityService`는 Android 프레임워크 API다. 공식 언어로 직접 다루는 것이 가장 단순하다 |
+| Flutter / React Native | 탈락 | 접근성 서비스와 덮개 창은 어차피 네이티브로 써야 한다. 크로스플랫폼 층은 덧붙는 짐일 뿐이다 |
+| Kotlin + Rust 코어(JNI) | 탈락 | PC와 공유할 로직이 없다(PC는 Win32 창 트리, Android는 접근성 노드 트리) |
+
+- **UI**: 화면 하나(서비스 켜짐 여부, 접근성 설정 열기). 기본 View로 만든다. 화면이 하나뿐이라 Compose 의존성을 들일 이유가 없다.
+- **빌드**: Gradle 8.14.3(Kotlin DSL, Version Catalog) + Android Gradle Plugin 8.13.2 + Kotlin 2.2.21, JDK 17. minSdk 26, compile·targetSdk 36(Android 16).
+- **모듈**: `core`(순수 Kotlin JVM 라이브러리: 노드 스냅샷·규칙·판별, JUnit 테스트)와 `app`(Android). PC의 `antiad-core`/`kakao-antiad` 나눔과 같다.
+- **외부 라이브러리**: 쓰지 않는다(테스트용 JUnit만).
 - **배포**: 개인 서명 키로 서명한 APK를 직접 설치한다.
 
 ### 3.3 공용 — 차단 목록 단일 소스
 
 `blocklist/domains.toml` 하나를 원본으로 둔다. 생성기(`blocklist-gen`, Rust bin)가 각 플랫폼 포맷을 만든다.
 - PC용 `hosts` 블록
-- Android 앱 내장 asset
+- ~~Android 앱 내장 asset~~ → Android가 DNS를 쓰지 않게 되어(§3.2) PC hosts용만 남는다. 초판 후보는 0단계 도메인 분류([PHASE0.md](PHASE0.md))다.
 
 항목마다 근거(`evidence`)·검증일·위험도를 남겨서, 무엇을 왜 막는지 추적할 수 있게 한다.
 
@@ -134,7 +146,7 @@ C++와 같은 수준으로 Win32를 직접 다루면서 메모리 안전성과 �
 | 대상 | 도구 | 현재 PC |
 |---|---|---|
 | PC | Rust stable(MSVC 타깃) + Visual Studio C++ 빌드 도구(링커·Windows SDK) | ✅ 둘 다 있음 (VS 18 Community) |
-| Android | JDK 17+, Android SDK(cmdline-tools, platform, build-tools), 실기기 또는 에뮬레이터 | ❌ 설치 필요 (Phase 3 착수 시) |
+| Android | JDK 17+, Android SDK(cmdline-tools, platform, build-tools), 실기기 또는 에뮬레이터 | ✅ `%LOCALAPPDATA%\Android`에 JDK 17(Temurin)·SDK(platform 36, build-tools 35.0.0 — AGP 8.13 기본값)·adb 설치. 실기기는 사용자 폰(USB 디버깅) |
 
 ---
 
@@ -177,15 +189,19 @@ KakaoAntiAD/
 │  ├─ rules/default.toml              # 실행 파일에 내장되는 기본 규칙
 │  ├─ fixtures/kakaotalk-26.10.0.5364.json   # 실측 창 트리 (테스트 입력, 제목 가림 처리됨)
 │  └─ install.ps1                     # 릴리스 빌드 → %LOCALAPPDATA%\Programs\KakaoAntiAD 복사 → 실행 / -Uninstall
-└─ android/                           # Gradle 프로젝트 (Phase 3)
-   └─ app/src/main/java/…/
-      ├─ ui/MainActivity.kt           #   켜기/끄기, 상태, 차단 기록, 상시 VPN·배터리 예외 설정 안내
-      ├─ ui/StatusTile.kt             #   빠른 설정 타일 (상태 확인·켜기/끄기)
-      ├─ vpn/AntiAdVpnService.kt      #   VpnService (foreground, systemExempted) + 상시 알림
-      ├─ vpn/TunLoop.kt               #   tun 읽기/쓰기 루프 (코루틴)
-      ├─ dns/DnsPacket.kt             #   IPv4/IPv6 + UDP + DNS 파싱/응답 생성
-      ├─ dns/DomainMatcher.kt         #   접미사 매칭
-      └─ dns/UpstreamResolver.kt      #   protect()된 소켓으로 상위 DNS 포워딩
+└─ android/                           # Gradle 프로젝트 (Phase 3, 접근성 덮개)
+   ├─ settings.gradle.kts, gradle/libs.versions.toml, gradlew   # Gradle 8.14.3 · AGP 8.13.2 · Kotlin 2.2.21
+   ├─ core/                           # 순수 Kotlin(JVM) → 단위 테스트 대상
+   │  └─ src/main/kotlin/…/core/
+   │     ├─ Rect.kt                   #   화면 좌표 사각형
+   │     ├─ Rules.kt                  #   광고 칸 규칙 (뷰 ID·접근성 문구·크기 한계)
+   │     └─ Detect.kt                 #   검색 결과 → 가릴 사각형 (보임·폭·높이 거르기, 겹침 합치기)
+   └─ app/                            # Android 앱 (권한 선언 없음)
+      ├─ src/main/res/xml/ad_cover_service.xml   # 접근성 서비스 설정 (카톡 이벤트만)
+      └─ src/main/kotlin/…/
+         ├─ AdCoverService.kt         #   이벤트 → 프레임당 한 번 검색 → 덮개 갱신, 카톡을 떠나면 걷기
+         ├─ OverlayController.kt      #   TYPE_ACCESSIBILITY_OVERLAY 덮개 창 배치·이동·제거
+         └─ MainActivity.kt           #   켜짐 여부, 접근성 설정 열기
 ```
 
 ---
@@ -337,68 +353,61 @@ Android 카톡 비즈보드 광고가 어떤 도메인에서 오는지, DNS로 �
 
 **실패 기준**: 광고가 채팅 API와 같은 호스트에서 온다면 DNS 방식으로는 막을 수 없다. 이 경우 Android 범위를 "트래커 차단 + 공식 숨기기 안내"로 줄이고, 그렇다고 명시한다.
 
-**결과 (2026-11-24): 실패 기준에 해당한다.** 광고·추적 도메인 20개를 카톡에만 막아도 비즈보드 칸(1080×262px)은 9번의 재실행에서 한 번도 접히거나 비지 않았다. 측정 방법·기록·도메인 분류는 [PHASE0.md](PHASE0.md)에 있다. Android를 어떻게 이어 갈지는 사용자 결정을 기다린다.
+**결과 (2026-11-24): 실패 기준에 해당한다.** 광고·추적 도메인 20개를 카톡에만 막아도 비즈보드 칸(1080×262px)은 9번의 재실행에서 한 번도 접히거나 비지 않았다. 측정 방법·기록·도메인 분류는 [PHASE0.md](PHASE0.md)에 있다. 이 결과로 Android 방식을 **접근성 덮개**로 바꿨다(§6.2, 결정 D4).
 
-### 6.2 Android 앱 (Phase 3)
+### 6.2 Android 앱 — 접근성 덮개 (Phase 3)
+
+0단계 결과 DNS로는 광고 칸을 없앨 수 없으므로(§6.1) 화면 쪽에서 가린다. PC가 바깥에서 창을 조작하듯, Android는 바깥에서 화면 구조를 읽고 그 위에 덮개를 띄운다. 카톡 앱과 통신은 건드리지 않는다.
 
 ```
-[카카오톡] --DNS 질의--> 가상 DNS 10.111.222.1 (VPN 터널, 카톡만)
-                              │
-                     DomainMatcher 차단?
-                     ├─ 예 → 즉시 응답 (0.0.0.0 / NXDOMAIN, 스파이크에서 결정)
-                     └─ 아니오 → UpstreamResolver(protect된 UDP 소켓) → 응답 전달
+[카카오톡 화면] ──접근성 이벤트(화면 전환·내용 변경·스크롤)──▶ AdCoverService
+                                                     │ 다음 프레임에 한 번: 뷰 ID·문구로 광고 노드 검색
+                                                     ▼
+                                  core.Detect: 검색 결과 + 규칙 → 가릴 사각형
+                                                     │
+                                  OverlayController: 덮개 창 배치·이동·제거
 ```
 
-- VPN 구성:
-  - `addAddress(10.111.222.2/32)`
-  - `addDnsServer(10.111.222.1)`
-  - `addRoute(10.111.222.1/32)` (IPv6도 동일)
-  - `addAllowedApplication("com.kakao.talk")`
-- 이렇게 하면 카톡의 DNS 질의만 터널로 들어온다. 일반 트래픽과 다른 앱은 VPN을 지나지 않는다 → 배터리·속도 영향이 거의 없다.
-- 상시 VPN(Always-on), 부팅 시 자동 시작, Android 14+ foreground service 유형을 지원한다(VPN 앱용 유형, 구현 시 확인).
-- 제약:
-  - VPN은 기기당 하나만 켤 수 있다 → 다른 VPN 앱과 동시에 쓸 수 없다.
-  - 사설 DNS(엄격 모드)와의 상호작용은 검증이 필요하다.
-  - 카톡이 자체 DoH나 고정 IP를 쓰면 무력화된다(스파이크에서 확인).
+**실측으로 정한 것** (2026-11-24, 카톡 26.10.1, Galaxy S23)
+- 채팅 탭 비즈보드는 채팅 목록(`recycler_view`)의 첫 항목이다. 뷰 ID는 `talk_biz_board`, 크기는 1080×262px이다(여백 포함 항목 280px). 친구 탭도 `biz_board_container` 안에 같은 `talk_biz_board`가 있다.
+- 비즈보드에는 접근성 문구 "이것은 광고입니다"와 "광고 정보" 버튼이 붙어 있다. 그래서 뷰 ID가 바뀌어도 문구로 찾을 수 있다.
+- 목록을 밀어 광고를 화면 밖으로 보내는 방식은 쓸 수 없다.
+  - 목록을 내리면 위쪽 제목줄·폴더 칩이 먼저 접히고, 광고는 맨 위(y 16~278)로 올라와 그대로 보인다.
+  - 탭을 오가면 목록이 맨 위로 돌아온다.
+- '광고 정보' 메뉴(맞춤형 광고 안내·관심 있음·관심 없음·신고하기)에는 숨기기가 없다.
+- 결론: **광고는 가리지만 빈 칸은 남는다.** 다른 앱 뷰의 크기를 바꿀 공개 수단은 없다.
 
-### 6.3 백그라운드 상시 실행
+**구성**
+- `AdCoverService` (AccessibilityService)
+  - 카톡(`com.kakao.talk`) 이벤트만 받는다: 창 상태 변경, 내용 변경, 스크롤. `flagReportViewIds`, `canRetrieveWindowContent`.
+  - 이벤트가 몰려도 다음 프레임(`Choreographer`)에 한 번만 계산한다.
+  - 광고 노드는 시스템 쪽 검색(`findAccessibilityNodeInfosByViewId`, `…ByText`)으로 찾는다. 노드 트리 전체를 훑지 않으므로 가볍다.
+  - 이벤트 필터 때문에 카톡을 떠난 것은 이벤트로 알 수 없다. 그래서 덮개가 떠 있는 동안만 150ms마다 앞에 있는 창이 카톡인지 확인하고, 아니면 덮개를 걷는다.
+- `OverlayController`
+  - `TYPE_ACCESSIBILITY_OVERLAY` 창을 광고 칸 좌표에 놓는다. '다른 앱 위에 표시' 권한이 필요 없다.
+  - 덮개는 터치를 받아 버린다. 가린 광고가 실수로 눌리지 않게 하기 위해서다.
+  - 개수가 같으면 창을 다시 만들지 않고 위치·크기만 바꾼다.
+  - 색은 카톡 기본 테마 목록 배경(밝은 모드 흰색, 밤 모드 #121212)이다.
+- `core` (순수 Kotlin, JVM 단위 테스트): 규칙(뷰 ID·문구·폭 비율·높이 상한)과 판별을 맡는다. 화면 폭의 60%보다 좁거나 200dp보다 높으면 가리지 않는다. 각각 작은 배지 오탐, 구조가 바뀐 화면을 통째로 가리는 사고를 막기 위해서다.
+- `MainActivity`: 켜짐 여부를 보여 주고 접근성 설정을 연다.
 
-**결론: 가능하다.** Android는 VPN 앱의 상시 실행을 공식적으로 지원한다. 다만 절전(Doze) 중 동작과 제조사 절전 기능은 실기기로 검증해야 한다.
+**개인정보·권한**
+- 권한을 하나도 선언하지 않는다. 인터넷 권한이 없으므로 읽은 화면 내용이 폰 밖으로 나갈 수 없다.
+- 알림 권한·VPN·foreground service가 필요 없다. 상단 알림과 VPN 열쇠 아이콘도 없다.
+- 로그에는 덮개 위치와 걸린 시간만 남긴다. 화면 내용은 남기지 않는다.
 
-| 항목 | 내용 | 근거 |
-|---|---|---|
-| 상시 실행 | VPN 서비스는 foreground service로 돈다. VPN 앱은 `systemExempted` 유형을 쓸 수 있다(Android 14+는 유형 선언 필수, 권한 `FOREGROUND_SERVICE_SYSTEM_EXEMPTED`) | [FGS 유형 문서](https://developer.android.com/develop/background-work/services/fgs/service-types) |
-| foreground 전환 필수 | 시스템이 VPN 서비스를 백그라운드에서 시작한다. 서비스가 스스로 foreground로 올라가지 않으면 Android 8.0+에서 종료된다 | [VPN 가이드](https://developer.android.com/develop/connectivity/vpn) |
-| 부팅 시 자동 시작 | 설정 › 네트워크 › VPN › **상시 VPN(Always-on)**을 켜면 시스템이 부팅 시 시작하고, 재부팅·앱 업데이트 후에도 유지한다(API 24+). 앱이 부팅 이벤트를 직접 받아 켜는 방식보다 이쪽이 권장된다 | [VPN 가이드](https://developer.android.com/develop/connectivity/vpn) |
-| 절전(Doze) | Doze 중 일반 앱은 네트워크가 끊긴다. 배터리 최적화 예외 앱은 네트워크가 유지된다. → 첫 실행 때 **배터리 최적화 예외**를 요청한다(Play 정책상 제약이 있지만 직접 설치라 무관). foreground service 상태만으로 Doze 중 네트워크가 유지되는지는 공식 문서로 확인하지 못했다 | [AOSP Doze 문서](https://source.android.com/docs/core/power/platform_mgmt) |
-| 제조사 절전 | 삼성 "사용하지 않는 앱 절전" 등이 백그라운드 앱을 끌 수 있다. → 앱 안에서 "절전 예외 앱 등록"을 안내한다. 상시 VPN이 켜져 있으면 시스템이 다시 띄운다 | 실기기 검증 필요 |
+### 6.3 상시 실행
 
-**상단 알림 숨기기**
+- 접근성 서비스는 사용자가 켜 두면 시스템이 연결을 유지한다. 재부팅·앱 업데이트 뒤에도 다시 연결한다. foreground service·알림·배터리 예외가 필요 없다.
+- Android 13+는 직접 설치한 앱의 접근성 권한을 "제한된 설정"으로 막을 수 있다. 이때는 앱 정보 › ⋮ › '제한된 설정 허용'을 한 번 해야 한다(앱 화면에 안내).
+- 제조사 절전 기능이 접근성 서비스를 끄는지는 실기기로 확인한다.
 
-foreground service는 알림을 반드시 게시해야 한다. 하지만 Android 13+에서는 그 알림이 실제로 화면에 보일지를 **알림 권한**이 결정한다.
-- 앱은 알림 권한(`POST_NOTIFICATIONS`)을 **요청하지 않는다**. foreground service를 실행하는 데 이 권한은 필요 없다.
-- 권한이 없으면 알림은 알림창과 상태 표시줄에 뜨지 않는다. 빠른 설정 패널 하단의 "활성 앱"(작업 관리자) 목록에만 나타난다.
-- 앱 설정에 "상태 알림 표시" 옵션을 둔다. 사용자가 이 옵션을 켤 때만 권한을 요청한다.
-  - 알림 채널은 소리·진동 없는 `IMPORTANCE_LOW`로 한다.
-  - `IMPORTANCE_MIN`은 쓰지 않는다. foreground service에 쓰면 Android 8.0+에서 시스템이 "백그라운드에서 실행 중" 알림을 대신 띄운다.
-- Android 12 이하에는 알림을 숨기는 공식 방법이 없다. 소리 없는 낮은 중요도로 최소화한다.
-- 상태 표시줄의 **VPN 열쇠 아이콘**은 시스템이 그리는 것이라 앱에서 없앨 수 없다.
-
-**상태 확인 (PC 트레이에 해당)**
-- 빠른 설정 타일: 상태 확인, 켜기/끄기. 타일 부제목에 `차단 중 · 오늘 N건`을 표시한다.
-- 앱 화면: 상태, 차단 기록
-- (옵션) 상태 알림
-
-**안전장치 (fail-open)**
-- 앱이 죽으면 Android가 VPN을 내리고, 카톡은 원래 DNS로 돌아간다. 광고는 다시 보이지만 카톡 통신은 끊기지 않는다.
-- 단, "VPN 없는 연결 차단(lockdown)"을 켜면 앱이 죽었을 때 카톡 통신까지 막힌다. → 이 옵션은 끄도록 안내한다.
-- VPN은 카톡의 DNS 질의만 받는다. 이미 연결된 카톡 통신이나 다른 앱(푸시를 전달하는 Google Play 서비스 포함)은 거치지 않는다.
-
-**실기기 검증 항목** (Phase 3 완료 기준)
-1. `adb shell dumpsys deviceidle force-idle`로 강제 Doze → 카톡 메시지 수신·전송 정상, 광고 차단 유지
-2. 재부팅 후 상시 VPN 자동 시작
-3. 앱 비정상 종료(`adb shell am crash <패키지>`) → 시스템이 다시 시작하는지, 그 사이 카톡 통신이 정상인지(fail-open)
-4. 24시간 방치 후 배터리 사용량 확인
+**시험(스파이크) 완료 기준**
+1. 채팅·친구 탭 정지 상태에서 광고가 보이지 않는다. 광고 칸만 잘라 낸 캡처로 확인한다.
+2. 스크롤 중 광고가 덮개 밖으로 보이는 시간이 짧다. 이벤트에서 덮개 반영까지 걸린 시간(로그)과 캡처로 잰다.
+3. 채팅방 열기·목록 스크롤·당겨서 새로고침이 방해받지 않는다(광고 칸 띠 안에서 시작한 터치는 덮개가 받는다).
+4. 카톡을 떠나면 덮개가 곧바로 사라진다.
+5. CPU 사용이 무시할 수준이다(`dumpsys cpuinfo`).
 
 ---
 
@@ -409,7 +418,7 @@ foreground service는 알림을 반드시 게시해야 한다. 하지만 Android
 | 0 | Android DNS 효과 스파이크 | `domains.toml` 초판(근거 포함) | Android 광고 도메인 확인, 차단 시 동작 기록 |
 | 1 | **PC MVP** | `kakao-antiad.exe` (트레이 상태 표시, 자동 실행, 진단 덤프), `install.ps1` | §5.6 체크리스트 통과 (재부팅 후 자동 실행, 트레이 상태 전이 포함), 픽스처 테스트 통과 |
 | 2 | 차단 목록 파이프라인 + PC hosts 옵션 | `blocklist-gen`, `blocklist/dist/*` | 생성물 결정적(재실행 시 동일), hosts 적용/해제 왕복 |
-| 3 | Android 앱 | 서명된 APK | 카톡 광고 차단, 다른 앱 영향 없음, §6.3 실기기 검증 4항목 통과 |
+| 3 | Android 앱 (접근성 덮개) | 서명된 APK | 채팅·친구 탭 광고 칸이 가려짐, 다른 앱 영향 없음, §6.3 시험 완료 기준 통과 |
 
 Phase 1(PC)은 바로 착수할 수 있다. Phase 0은 사용자 폰이 필요하므로 Phase 1과 병행한다.
 
@@ -421,7 +430,9 @@ Phase 1(PC)은 바로 착수할 수 있다. Phase 0은 사용자 폰이 필요�
 |---|---|---|---|
 | D1 | PC 기술스택 | Rust + `windows-sys` | §3.1 (설치 여부와 무관하게 적합성으로 비교) |
 | D2 | 모바일 범위 | Android 앱만 (iOS 제외) | 사용자 결정 |
-| D3 | 배포 대상 | 개인 사용 | 코드 서명·자동 업데이트·공개 배포 문서는 범위에서 뺀다 |
+\1
+| D4 | Android 방식 | 접근성 덮개 (DNS 필터 폐기) | §6.1 실측(DNS로는 광고 칸이 남음), 사용자 결정 2026-11-24 |
+| D5 | 남이 만든 앱 | 측정에만 잠깐 쓰고, 제품 기능은 직접 개발한다 | 사용자 지시 2026-11-24 |
 
 ## 9. 위험 요소
 
@@ -431,7 +442,10 @@ Phase 1(PC)은 바로 착수할 수 있다. Phase 0은 사용자 폰이 필요�
 | WebView2 기능 팝업 오탐 | 정상 기능이 숨겨짐 | `MOMENT` 제목/슬롯 위치 동시 확인, 오탐 픽스처 테스트 |
 | Android 광고가 공용 호스트에서 옴 | DNS 차단 무효 | Phase 0에서 조기 판정, 범위 조정 → **현실화됨** (2026-11-24 실측, §6.1) |
 | 서명 없는 exe / 개인 서명 APK | 첫 실행 시 SmartScreen·Play Protect 경고 | 개인 사용이라 감수 (한 번 허용하면 끝) |
-| 약관 | 계정 제재 가능성(낮음) | 바이너리·통신 변조 없이 로컬 표시/DNS만 조작 |
+| 약관 | 계정 제재 가능성(낮음) | 바이너리·통신 변조 없이 바깥에서 창 조작(PC)·화면 위 덮개(Android)만 한다 |
+| 카톡 Android 뷰 ID 변경 | 광고 칸을 못 찾음 | 접근성 문구("이것은 광고입니다")로도 찾는다. 둘 다 실패하면 가리지 않는다(카톡은 그대로 보임) |
+| 접근성 권한 "제한된 설정" | 직접 설치한 앱을 켤 수 없음 | 앱 정보 › '제한된 설정 허용' 안내 |
+| 스크롤 중 덮개 지연 | 광고가 잠깐 보임 | 프레임 단위 갱신, 시험에서 지연 측정 |
 
 ---
 
@@ -483,7 +497,16 @@ Phase 1(PC)은 바로 착수할 수 있다. Phase 0은 사용자 폰이 필요�
 - 카톡이 접속한 도메인 31개를 분류했다. 광고·추적 도메인 20개를 카톡에만 막아도 비즈보드 칸은 남았다.
 - 광고 칸 내용은 카톡 핵심 API나 메시지 연결로 온다고 판단했다. 결과와 근거는 [PHASE0.md](PHASE0.md).
 
-### Phase 2·3 — 미착수, 방향 재검토 필요
+### Phase 3 — Android 접근성 덮개: 시험 앱 구현됨, 실기기 시험 전
 
-- Phase 3(Android DNS 필터 앱)은 0단계 결과로 원래 목표(광고 칸 제거)를 이룰 수 없다. 범위를 줄일지, 다른 수단을 검토할지, 중단할지는 사용자 결정을 기다린다.
-- Phase 2(차단 목록 파이프라인·PC hosts 옵션)도 Android 방향이 정해진 뒤 다시 본다. PC 광고는 창 조작으로 이미 제거되므로 hosts는 추적 차단용 선택 기능일 뿐이다.
+| 항목 | 상태 | 확인 방법 |
+|---|---|---|
+| 설계 변경 (DNS → 접근성 덮개) | ✅ | 사용자 승인 (결정 D4) |
+| 개발 환경 | ✅ | `%LOCALAPPDATA%\Android`에 JDK 17·SDK(platform 36)·adb. Gradle wrapper(8.14.3, 체크섬 고정) |
+| `core` 판별 로직 | ✅ | JUnit 10개 통과 (실측 좌표: 채팅 탭·문구만으로 찾기·스크롤로 일부만 보임·작은 배지·너무 큰 노드·창 밖 잘라내기 등) |
+| 접근성 서비스·덮개·설정 화면 | ✅ (빌드) | `assembleDebug` 성공, 디버그 APK 약 875KB. 권한 선언 없음 |
+| 실기기 시험 (§6.3 완료 기준 5가지) | 대기 | 폰 USB 연결이 끊겨 아직 못 함 |
+
+### Phase 2 — 미착수
+
+- 차단 목록 파이프라인·PC hosts 옵션. Android가 DNS를 쓰지 않게 되어 PC hosts용만 남는다. PC 광고는 창 조작으로 이미 제거되므로 hosts는 추적 차단용 선택 기능일 뿐이다.

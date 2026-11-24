@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KakaoAntiAD</string>
+    <string name="service_label">KakaoAntiAD 광고 가리기</string>
+    <string name="service_description">카카오톡 채팅·친구 목록 위쪽의 광고 칸을 찾아 덮개로 가립니다. 카카오톡 화면만 읽고, 인터넷 권한이 없어 읽은 내용은 폰 밖으로 나가지 않습니다.</string>
+    <string name="status_on">켜짐 — 카카오톡 광고 칸을 가리는 중입니다.</string>
+    <string name="status_off">꺼짐 — 아래 버튼으로 접근성 설정을 열고 \'KakaoAntiAD 광고 가리기\'를 켜 주세요.</string>
+    <string name="open_settings">접근성 설정 열기</string>
+    <string name="note">· 광고 칸은 가려지지만 빈 자리는 남습니다.\n· 카카오톡 앱과 통신은 건드리지 않습니다.\n· 인터넷 권한이 없어 화면 내용이 폰 밖으로 나갈 수 없습니다.\n· 설정에서 \'제한된 설정\' 안내가 나오면 앱 정보 › ⋮ › \'제한된 설정 허용\'을 한 번 해 주세요.</string>
+</resources>

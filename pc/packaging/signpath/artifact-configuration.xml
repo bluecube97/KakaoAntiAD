@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SignPath artifact configuration for KakaoAntiAD.
+  Paste this into the SignPath project (Artifact Configurations). The release workflow uploads one
+  GitHub artifact (a ZIP) that contains:
+    KakaoAntiAD-<version>-x64/kakao-antiad.exe   (goes into the portable ZIP)
+    KakaoAntiAD-<version>-x64.msi                (contains kakao-antiad.exe)
+  The exe is signed. The MSI is deep-signed: the exe inside is signed first, then the MSI itself.
+  SignPath Foundation requires enforced metadata: product name = project name, and product version
+  = the version parameter that the workflow sends with every signing request.
+  Written from the SignPath docs (artifact-configuration syntax/reference). Adjust it if SignPath's
+  validation reports a problem when you save it.
+-->
+<artifact-configuration xmlns="http://signpath.io/artifact-configuration/v1">
+  <parameters>
+    <parameter name="version" required="true" />
+  </parameters>
+  <zip-file>
+    <pe-file path="KakaoAntiAD-${version}-x64/kakao-antiad.exe" product-name="KakaoAntiAD" product-version="${version}">
+      <authenticode-sign />
+    </pe-file>
+    <msi-file path="KakaoAntiAD-${version}-x64.msi" subject="KakaoAntiAD" author="KakaoAntiAD">
+      <pe-file path="**/kakao-antiad.exe" product-name="KakaoAntiAD" product-version="${version}">
+        <authenticode-sign />
+      </pe-file>
+      <authenticode-sign />
+    </msi-file>
+  </zip-file>
+</artifact-configuration>

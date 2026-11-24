@@ -30,6 +30,7 @@
 
 ```
 docs/ARCHITECTURE.md        설계, 카톡 창 구조 실측, 구현 현황(§10)
+docs/PHASE0.md              Android 0단계(광고 도메인 실측) — 사용자가 폰에서 따라 할 절차·기록 양식
 pc/                          Rust 워크스페이스 (Windows)
   crates/antiad-core/        판별(detect)·되돌리기(restore_plan)·상태·덤프 가림 — 순수 로직, 테스트 대상
   crates/antiad-icon/        상태 아이콘 렌더러, ICO 인코더
@@ -78,15 +79,16 @@ MSI 빌드에는 WiX 5.0.2(`dotnet tool install --global wix --version 5.0.2`, `
 - 개발 PC에는 최신 MSI가 설치되어 실행 중이다.
 - 커밋은 브랜치 `kakaotalk-ad-blocker`에 있다. 원격 저장소는 아직 없다(사용자가 만들고 푸시할 예정).
 - **코드 서명:** SignPath Foundation 무료 오픈소스 서명을 쓰기로 했다. 워크플로·아티팩트 설정·README 정책 문구까지 준비했다(`pc/packaging/signpath/README.md`).
+- **Android 0단계:** 폰에서 따라 할 절차를 `docs/PHASE0.md`에 정리했다. 도구는 사설 DNS(NextDNS) 대신 Rethink로 바꿨다. 앱별 로그·차단이 되고, 우리 앱과 같은 `VpnService` 방식이라 카톡의 DNS 우회 여부도 함께 확인된다. 사용자의 폰 작업을 기다리는 중이다.
+- 이 PC에는 JDK·Android SDK·adb가 없다.
 
 ### 다음 할 일
 
 1. (사용자) 공개 저장소 생성 → `kakaotalk-ad-blocker`를 `main`으로 푸시 → `v0.1.0` 태그로 첫 릴리스.
-   첫 Actions 실행(ci·release) 결과를 확인하고, 실패하면 고친다.
+   첫 Actions 실행(ci·release) 결과를 확인하고, 실패하면 고친다. 워크플로는 눈으로 다시 검토했다(아티팩트 경로와 SignPath 설정의 경로 일치, `Cargo.lock` 추적 확인).
 2. (사용자) SignPath Foundation 신청 → 승인 후 secrets·vars 설정, 아티팩트 설정 등록, README의 "신청 전/심사 중" 문구 제거.
-3. **Android 0단계:** 사용자 폰의 사설 DNS를 로그가 남는 리졸버(NextDNS 등)로 잠시 바꿔 비즈보드 광고 도메인을 수집하고, 차단 시 광고가 접히는지·채팅이 정상인지 확인한다(설계 §6.1).
-   결과는 `blocklist/domains.toml`(Phase 2)에 근거와 함께 기록한다.
-4. Android 앱(Phase 3): Kotlin + VpnService, 카톡만 대상, 알림 권한은 요청하지 않는다(§6.3). JDK 17+·Android SDK 설치가 필요하다. iOS는 범위 밖이다.
+3. **Android 0단계:** 사용자가 `docs/PHASE0.md` 1회차(관찰) 캡처를 보내면 후보 도메인을 의심 순으로 골라 준다. 2회차(차단 시험) 기록을 받으면 결과를 `blocklist/domains.toml`(Phase 2)에 근거와 함께 옮기고, PHASE0.md 끝의 표대로 Android 범위를 정한다.
+4. Android 앱(Phase 3): Kotlin + VpnService, 카톡만 대상, 알림 권한은 요청하지 않는다(§6.3). JDK 17+·Android SDK 설치가 필요하다. 착수 전에 앱 구조 설계를 사용자에게 먼저 보인다. iOS는 범위 밖이다.
 
 ### 미확인·열린 문제
 
@@ -94,3 +96,5 @@ MSI 빌드에는 WiX 5.0.2(`dotnet tool install --global wix --version 5.0.2`, `
 - SignPath 아티팩트 설정 XML은 SignPath 쪽 검증을 받지 않았다.
 - 재부팅 후 자동 실행, 광고 교체 때의 깜빡임, 125%·150% 배율, 프로모션 말풍선을 실제로 숨기는 장면, 로그아웃 때 잘못된 경고가 없는지, 첫 실행 알림 화면은 실제로 보지 못했다.
 - 차단 목록 파이프라인과 PC hosts 옵션(Phase 2)은 아직 착수하지 않았다.
+- PHASE0.md에 적은 Rethink 메뉴 경로(앱 › 카카오톡 › 도메인 로그, 앱별 차단)는 문서·사용 후기로만 확인했다. 실제 화면과 다르면 사용자의 캡처를 보고 고친다.
+- PHASE0.md의 커뮤니티 후보 도메인(`talk-pilsner.kakao.com` 등)은 출처 글을 직접 읽지 못하고(403) 검색 요약으로만 확인했다.

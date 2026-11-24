@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  KakaoAntiAD per-user MSI (no administrator rights needed). Built by packaging\build.ps1 with WiX 5.
+
+  - Installs to %LOCALAPPDATA%\Programs\KakaoAntiAD, adds a Start menu shortcut and an
+    "Apps & features" entry, then starts the app. On its first run the app registers
+    Windows-startup autostart itself (HKCU Run), the same as the ZIP install.
+  - Before installing, upgrading or removing, a running instance is asked to close with
+    WM_CLOSE (util:CloseApplication). The app restores KakaoTalk's layout and exits.
+    It is never force-killed: a killed instance could not restore KakaoTalk.
+  - On removal (not on upgrade), kakao-antiad.exe runs with its cleanup option and removes the
+    autostart entry and the settings file, so a later reinstall behaves like a first install.
+  Strings are ASCII on purpose: MSI tables use an ANSI code page.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:util="http://wixtoolset.org/schemas/v4/wxs/util">
+  <Package Name="KakaoAntiAD"
+           Manufacturer="KakaoAntiAD"
+           Version="$(var.Version)"
+           UpgradeCode="5E0C2B7A-6C1F-4F7B-9D2E-3A8B4C6D1F20"
+           Scope="perUser"
+           Compressed="yes">
+
+    <!-- AllowSameVersionUpgrades: a rebuild shared without a version bump replaces the old install
+         instead of being installed side by side (each build gets a new ProductCode). -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of KakaoAntiAD is already installed." />
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" />
+    <MediaTemplate EmbedCab="yes" />
+    <!-- Summary information (Subject / Author) is checked by the SignPath artifact configuration. -->
+    <SummaryInformation Description="KakaoAntiAD" Manufacturer="KakaoAntiAD" />
+
+    <Icon Id="AppIcon" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+    <Property Id="ARPCOMMENTS" Value="Hides the ad banner in the KakaoTalk PC client." />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="KakaoAntiAD" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="KakaoAntiAD">
+      <!-- File + HKCU key path in one component: WiX cannot generate the GUID, so it is fixed. Never change it. -->
+      <Component Id="MainExe" Directory="INSTALLFOLDER" Guid="8A3F6C21-4B7D-4E59-9C1A-2D6E8F0B3C47">
+        <File Id="KakaoAntiADExe" Source="$(var.ExePath)" Name="kakao-antiad.exe" />
+        <!-- Per-user components need an HKCU key path. -->
+        <RegistryValue Root="HKCU" Key="Software\KakaoAntiAD" Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+        <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+        <RemoveFolder Id="RemoveProgramsDir" Directory="ProgramsDir" On="uninstall" />
+      </Component>
+
+      <Component Id="StartMenuShortcut" Directory="ProgramMenuFolder">
+        <Shortcut Id="AppShortcut"
+                  Name="KakaoAntiAD"
+                  Description="KakaoTalk PC ad blocker"
+                  Target="[INSTALLFOLDER]kakao-antiad.exe"
+                  WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon" />
+        <RegistryValue Root="HKCU" Key="Software\KakaoAntiAD" Name="StartMenuShortcut" Type="integer" Value="1" KeyPath="yes" />
+      </Component>
+    </Feature>
+
+    <!-- Ask a running instance to close (WM_CLOSE), so the app restores KakaoTalk itself. No force kill. -->
+    <util:CloseApplication Id="CloseKakaoAntiAD"
+                           Target="kakao-antiad.exe"
+                           CloseMessage="yes"
+                           RebootPrompt="no"
+                           Timeout="10000" />
+
+    <!-- Removal only: drop autostart and settings. Skipped on upgrade so settings survive. -->
+    <CustomAction Id="CleanupKakaoAntiAD"
+                  FileRef="KakaoAntiADExe"
+                  ExeCommand="--cleanup"
+                  Execute="deferred"
+                  Impersonate="yes"
+                  Return="ignore" />
+
+    <!-- Start the app after install or upgrade (any argument other than the CLI modes starts it normally). -->
+    <CustomAction Id="LaunchKakaoAntiAD"
+                  FileRef="KakaoAntiADExe"
+                  ExeCommand="--autostart"
+                  Impersonate="yes"
+                  Return="asyncNoWait" />
+
+    <InstallExecuteSequence>
+      <Custom Action="CleanupKakaoAntiAD" Before="RemoveFiles" Condition='REMOVE="ALL" AND NOT UPGRADINGPRODUCTCODE' />
+      <Custom Action="LaunchKakaoAntiAD" After="InstallFinalize" Condition="NOT REMOVE" />
+    </InstallExecuteSequence>
+  </Package>
+</Wix>

@@ -1,0 +1,9 @@
+[package]
+name = "antiad-icon"
+description = "KakaoAntiAD icons drawn in code (tray state icons and the .ico for the executable)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]

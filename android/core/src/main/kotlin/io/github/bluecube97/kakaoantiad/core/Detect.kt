@@ -36,7 +36,8 @@ object Detect {
         return merge(hits)
     }
 
-    private fun matches(c: Candidate, rules: Rules): Boolean =
+    /** 뷰 ID나 문구가 규칙과 맞는 노드인가(보임·크기는 따지지 않는다). */
+    fun matches(c: Candidate, rules: Rules): Boolean =
         (c.viewId != null && c.viewId in rules.adViewIds) ||
             rules.adMarkers.any { it == c.description || it == c.text }
 

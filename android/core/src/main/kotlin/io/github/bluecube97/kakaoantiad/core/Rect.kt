@@ -25,5 +25,20 @@ data class Rect(val left: Int, val top: Int, val right: Int, val bottom: Int) {
         maxOf(bottom, other.bottom),
     )
 
+    /**
+     * 이 사각형에서 [other]와 겹치는 부분을 뺀 나머지.
+     *
+     * 위·아래 띠(폭 전체)와, 겹친 높이 안의 왼쪽·오른쪽 조각으로 나눈다. 빈 조각은 버린다(최대 4개).
+     */
+    fun subtract(other: Rect): List<Rect> {
+        val cut = intersect(other) ?: return listOf(this)
+        return listOf(
+            Rect(left, top, right, cut.top),
+            Rect(left, cut.bottom, right, bottom),
+            Rect(left, cut.top, cut.left, cut.bottom),
+            Rect(cut.right, cut.top, right, cut.bottom),
+        ).filterNot { it.isEmpty }
+    }
+
     override fun toString(): String = "[$left,$top-$right,$bottom]"
 }

@@ -65,6 +65,12 @@ MSI 빌드에는 WiX 5.0.2(`dotnet tool install --global wix --version 5.0.2`, `
 - **bash에서 띄운 PowerShell 5.1은 기본 모듈을 못 불러올 수 있다**(PowerShell 7 모듈 경로를 물려받음 → `Get-FileHash`, `Get-AuthenticodeSignature` 등 실패). 빌드 스크립트는 .NET API를 직접 쓴다. 외부 명령의 stderr 출력도 5.1에서 오류로 취급되므로 `Invoke-Checked`처럼 종료 코드로 판단한다.
 - **WXS(XML) 주석에 `--`를 쓰면 안 된다.** 파일과 HKCU 키 경로를 함께 가진 MSI 구성 요소는 GUID를 고정해야 한다(바꾸지 말 것).
 - **Orca 워커에 긴 지시를 보내면 입력란에 붙여넣기만 되고 전송되지 않을 수 있다.** `worker-show`가 `start_unknown`이면 `worker-read`로 확인 후 `orca terminal send --enter`로 전송한다.
+- **adb로 사용자 폰을 조작할 때**
+  - 폰은 사용자가 쓰는 중일 수 있다. 화면을 누르기 직전마다 앞에 떠 있는 앱 패키지를 확인한다.
+  - PIP 창은 uiautomator 덤프에 나오지 않는다. `dumpsys window windows`의 `mWindowingMode=pinned` 영역을 피해서 누른다.
+  - `uiautomator dump`는 `/sdcard/window_dump.xml`에 채팅 미리보기를 남긴다. 끝나면 지운다.
+  - Git Bash에서 `adb shell`에 `/sdcard/...` 경로를 넘기면 Windows 경로로 바뀐다. `MSYS_NO_PATHCONV=1`을 붙인다.
+- **PowerShell에서 `git commit -F -`에 here-string을 넘기면 경로 인자로 해석된다.** 여러 줄 커밋 메시지는 Bash heredoc으로 넘긴다.
 
 ## 인수인계
 
@@ -79,16 +85,25 @@ MSI 빌드에는 WiX 5.0.2(`dotnet tool install --global wix --version 5.0.2`, `
 - 개발 PC에는 최신 MSI가 설치되어 실행 중이다.
 - 커밋은 브랜치 `kakaotalk-ad-blocker`에 있다. 원격 저장소는 아직 없다(사용자가 만들고 푸시할 예정).
 - **코드 서명:** SignPath Foundation 무료 오픈소스 서명을 쓰기로 했다. 워크플로·아티팩트 설정·README 정책 문구까지 준비했다(`pc/packaging/signpath/README.md`).
-- **Android 0단계:** 폰에서 따라 할 절차를 `docs/PHASE0.md`에 정리했다. 도구는 사설 DNS(NextDNS) 대신 Rethink로 바꿨다. 앱별 로그·차단이 되고, 우리 앱과 같은 `VpnService` 방식이라 카톡의 DNS 우회 여부도 함께 확인된다. 사용자의 폰 작업을 기다리는 중이다.
-- 이 PC에는 JDK·Android SDK·adb가 없다.
+- **Android 0단계 완료: DNS로는 비즈보드 칸을 없앨 수 없다(§6.1 실패 기준 해당).**
+  - 사용자 폰(Galaxy S23, Android 16, 카톡 26.10.1)에서 Rethink를 adb로 조작해 쟀다.
+  - 광고·추적 도메인 20개를 카톡에만 막아도 9번의 재실행 내내 광고 칸이 남았다.
+  - 광고 칸 내용은 `katalk.kakao.com`(핵심 API)이나 메시지 연결(IP 직접)로 오고, 이미지는 공용 CDN에서 온다.
+  - 결과·도메인 분류는 `docs/PHASE0.md`. 측정 후 Rethink와 규칙은 모두 지우고 폰 설정을 되돌렸다.
+- 사용자는 "남의 앱은 측정에만 잠깐 쓰고, 필요한 기능은 직접 개발"을 원한다.
+- 이 PC에는 adb(`%LOCALAPPDATA%\Android\Sdk\platform-tools`)만 있고 JDK·Android SDK는 없다.
 
 ### 다음 할 일
 
 1. (사용자) 공개 저장소 생성 → `kakaotalk-ad-blocker`를 `main`으로 푸시 → `v0.1.0` 태그로 첫 릴리스.
    첫 Actions 실행(ci·release) 결과를 확인하고, 실패하면 고친다. 워크플로는 눈으로 다시 검토했다(아티팩트 경로와 SignPath 설정의 경로 일치, `Cargo.lock` 추적 확인).
 2. (사용자) SignPath Foundation 신청 → 승인 후 secrets·vars 설정, 아티팩트 설정 등록, README의 "신청 전/심사 중" 문구 제거.
-3. **Android 0단계:** 사용자가 `docs/PHASE0.md` 1회차(관찰) 캡처를 보내면 후보 도메인을 의심 순으로 골라 준다. 2회차(차단 시험) 기록을 받으면 결과를 `blocklist/domains.toml`(Phase 2)에 근거와 함께 옮기고, PHASE0.md 끝의 표대로 Android 범위를 정한다.
-4. Android 앱(Phase 3): Kotlin + VpnService, 카톡만 대상, 알림 권한은 요청하지 않는다(§6.3). JDK 17+·Android SDK 설치가 필요하다. 착수 전에 앱 구조 설계를 사용자에게 먼저 보인다. iOS는 범위 밖이다.
+3. **(사용자 결정) Android 방향:** 0단계 결과로 DNS 필터 앱은 광고 칸을 못 없앤다. 다음 중 하나를 정해야 한다.
+   - 범위 축소: 추적 차단만 하는 앱
+   - 다른 수단 검토
+   - Android 중단
+   결정 전에는 Phase 3에 착수하지 않는다. 착수한다면 앱 구조 설계를 먼저 보인다(JDK 17+·Android SDK 설치 필요).
+4. Phase 2(차단 목록·PC hosts 옵션)는 Android 방향이 정해진 뒤 다시 본다. 0단계 도메인 분류는 그때 `blocklist/domains.toml`로 옮긴다.
 
 ### 미확인·열린 문제
 
@@ -96,5 +111,7 @@ MSI 빌드에는 WiX 5.0.2(`dotnet tool install --global wix --version 5.0.2`, `
 - SignPath 아티팩트 설정 XML은 SignPath 쪽 검증을 받지 않았다.
 - 재부팅 후 자동 실행, 광고 교체 때의 깜빡임, 125%·150% 배율, 프로모션 말풍선을 실제로 숨기는 장면, 로그아웃 때 잘못된 경고가 없는지, 첫 실행 알림 화면은 실제로 보지 못했다.
 - 차단 목록 파이프라인과 PC hosts 옵션(Phase 2)은 아직 착수하지 않았다.
-- PHASE0.md에 적은 Rethink 메뉴 경로(앱 › 카카오톡 › 도메인 로그, 앱별 차단)는 문서·사용 후기로만 확인했다. 실제 화면과 다르면 사용자의 캡처를 보고 고친다.
-- PHASE0.md의 커뮤니티 후보 도메인(`talk-pilsner.kakao.com` 등)은 출처 글을 직접 읽지 못하고(403) 검색 요약으로만 확인했다.
+- 0단계에서 확정하지 못한 것:
+  - 광고·추적 도메인을 막은 동안 메시지 주고받기 같은 기능 점검은 하지 않았다.
+  - 유료 광고가 카카오 자체 홍보로 바뀐 원인을 가르지 못했다. 대조 시험에서도 자체 홍보가 나왔다.
+  - 지금 탭의 오픈채팅 광고는 재지 못했다.

@@ -147,7 +147,7 @@ C++와 같은 수준으로 Win32를 직접 다루면서 메모리 안전성과 �
 | 대상 | 도구 | 현재 PC |
 |---|---|---|
 | PC | Rust stable(MSVC 타깃) + Visual Studio C++ 빌드 도구(링커·Windows SDK) | ✅ 둘 다 있음 (VS 18 Community) |
-| ~~Android~~ (폐기) | JDK 17+, Android SDK(cmdline-tools, platform, build-tools), 실기기 또는 에뮬레이터 | 쓰지 않음. 설치했던 것: `%LOCALAPPDATA%\Android`에 JDK 17(Temurin)·SDK(platform 36, build-tools 35.0.0 — AGP 8.13 기본값)·adb 설치. 실기기는 사용자 폰(USB 디버깅) |
+| ~~Android~~ (폐기) | JDK 17+, Android SDK(cmdline-tools, platform, build-tools), 실기기 또는 에뮬레이터 | 폐기 뒤 개발 PC에서 지웠다(2026-11-25). 썼던 것: JDK 17(Temurin)·SDK(platform 36, build-tools 35.0.0 — AGP 8.13 기본값)·adb, 실기기는 사용자 폰(USB 디버깅) |
 
 ---
 

@@ -86,7 +86,7 @@ MSI 빌드에는 WiX 5.0.2(`dotnet tool install --global wix --version 5.0.2`, `
     카톡을 변조하지 않고는 PC처럼 광고 칸을 없애고 화면을 넓힐 수 없다.
   - `android/`·CI android 작업을 지웠다. 코드는 커밋 `b1bf79f`, 설계·실측 기록은 ARCHITECTURE §6·§10과 `docs/PHASE0.md`에 남겼다.
   - 사용자 폰은 원래대로 되돌렸다(접근성 설정 원래 값, 시험 앱 삭제).
-- 개발 PC의 `%LOCALAPPDATA%\Android`에 JDK 17·Android SDK·adb가 남아 있다(Android 폐기 뒤 쓰지 않음).
+- 개발 PC에서 Android 개발 도구(JDK 17·SDK·adb, `~\.gradle`, `~\.android`의 bin·cli)를 지웠다. `~\.android`의 adb 키·디버그 키스토어·에뮬레이터 설정은 이전부터 있던 것이라 남겼다.
 
 ### 다음 할 일
 

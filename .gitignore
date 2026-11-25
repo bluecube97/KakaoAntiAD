@@ -1,9 +1,4 @@
 /pc/target/
 /pc/dist/
 .omc/
-/android/.gradle/
-/android/.kotlin/
-/android/build/
-/android/*/build/
-/android/local.properties
 __pycache__/

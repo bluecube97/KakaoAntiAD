@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <color name="ic_launcher_background">#2E9E5B</color>
-    <!-- 덮개 색: 카톡 기본 테마의 목록 배경. 밤 모드는 values-night에서 바꾼다. -->
-    <color name="cover">#FFFFFF</color>
-</resources>

@@ -15,8 +15,8 @@ import io.github.bluecube97.kakaoantiad.core.Rect
  * - TYPE_ACCESSIBILITY_OVERLAY: 접근성 서비스만 띄울 수 있고 '다른 앱 위에 표시' 권한이 필요 없다.
  * - 덮개는 터치를 받아 버린다. 가린 광고가 실수로 눌리지 않게 하기 위해서다.
  * - 같은 개수면 창을 다시 만들지 않고 위치·크기만 바꾼다(스크롤을 따라갈 때 깜빡임을 줄인다).
- * - 최근에 놓은 자리를 기억한다. 창 목록에서 접근성 덮개 창 가운데 어느 것이 내 것인지 가려내는 데 쓴다
- *   (창 목록에는 제목이 오지 않고, 반영이 한두 프레임 늦을 수 있다).
+ * - 창 제목을 [TITLE]로 달고, 최근에 놓은 자리를 기억한다. 창 목록에서 접근성 덮개 창 가운데 어느 것이
+ *   내 것인지 가려내는 데 쓴다(Android 16 실기기에서는 제목이 창 목록에 온다. 오지 않는 기기에 대비해 자리도 본다).
  */
 class OverlayController(private val context: Context, private val wm: WindowManager) {
     private val views = ArrayList<View>()
@@ -86,7 +86,7 @@ class OverlayController(private val context: Context, private val wm: WindowMana
         gravity = Gravity.TOP or Gravity.LEFT
         x = r.left
         y = r.top
-        title = "KakaoAntiAD cover"
+        title = TITLE
         // 상태 표시줄·노치 때문에 좌표가 밀리지 않게, 덮개는 화면 좌표 그대로 놓는다.
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
             fitInsetsTypes = 0
@@ -96,8 +96,11 @@ class OverlayController(private val context: Context, private val wm: WindowMana
         }
     }
 
-    private companion object {
+    companion object {
+        /** 덮개 창 제목. devcheck.py의 COVER_TITLE과 같아야 한다. */
+        const val TITLE = "KakaoAntiAD cover"
+
         /** 매 프레임 따라가는 동안 창 목록이 몇 프레임 늦어도 내 덮개를 알아볼 만큼. */
-        const val RECENT_MAX = 64
+        private const val RECENT_MAX = 64
     }
 }

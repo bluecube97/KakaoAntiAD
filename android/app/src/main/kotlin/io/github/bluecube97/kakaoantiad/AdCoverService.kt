@@ -64,6 +64,7 @@ class AdCoverService : AccessibilityService() {
     // 마지막으로 찾은 광고 칸과 그 주변 상태
     private var kakaoWindowId = -1
     private var windowBounds: Rect? = null
+    private var lastKakaoBounds: Rect? = null
     private var adNodes: List<AccessibilityNodeInfo> = emptyList()
     private var adRects: List<Rect> = emptyList()
     private var obstacles: List<Rect> = emptyList()
@@ -96,6 +97,8 @@ class AdCoverService : AccessibilityService() {
         registerScreenReceiver()
         if (verbose) registerDebugReceiver()
         Log.i(TAG, "service connected (freshWindows=$freshWindows, ${mode()})")
+        // 카톡이 이미 앞에 있는 채로 켜지면 카톡 이벤트가 올 때까지 덮개가 없으므로 한 번 찾는다.
+        main.post { search("connect") }
     }
 
     override fun onAccessibilityEvent(event: AccessibilityEvent) {
@@ -257,8 +260,10 @@ class AdCoverService : AccessibilityService() {
     /**
      * 카톡 창이 앞(활성 창)에 있으면 그 위에 떠 있는 창들의 영역, 아니면 null.
      *
-     * - 내 덮개 창은 뺀다. 창 목록에는 제목이 오지 않으므로, 접근성 덮개 창 가운데 최근에 내가 놓은
-     *   자리와 정확히 같은 것만 내 것으로 본다. 다른 접근성 앱의 떠 있는 버튼 등은 피해야 할 창이다.
+     * - 내 덮개 창은 뺀다. 접근성 덮개 창 가운데 제목이 내 덮개 제목이거나, 최근에 내가 놓은 자리와
+     *   정확히 같은 것을 내 것으로 본다. 다른 접근성 앱의 떠 있는 버튼 등은 피해야 할 창이다.
+     *   자리만으로 알아보면, 덮개가 막 놓이거나 옮겨지는 동안 창 목록의 영역이 놓은 자리와 달라
+     *   내 덮개를 피해야 할 창으로 보고 덮개를 쪼개는 되먹임이 생긴다(실기기 Android 16에서 약 2초).
      * - API 33 미만은 캐시를 끌 수 없어 창 목록이 낡았을 수 있다. 앞에 있는지는 루트 노드로 보고,
      *   창 목록에서 카톡 창을 못 찾으면 피하기 없이 덮는다.
      */
@@ -268,13 +273,29 @@ class AdCoverService : AccessibilityService() {
         val front = if (freshWindows) kakao?.isActive == true else kakaoRoot() != null
         if (!front) return null
         if (kakao == null) return emptyList()
+        // 카톡 창이 열리거나 돌아오는 동안 창 자체가 확대되며 움직인다. 그 도중에 찾은 광고 칸과 창 영역은
+        // 줄어든 값이고, 따라가기는 그 창 영역으로 광고 칸을 자른다. 그래서 창 영역이 바뀌면 다음 프레임에
+        // 창 영역부터 새로 찾는다(아니면 다음 카톡 이벤트까지 덮개가 좁게 남는다).
+        val kakaoBounds = kakao.bounds()
+        if (kakaoBounds != lastKakaoBounds) {
+            lastKakaoBounds = kakaoBounds
+            if (adRects.isNotEmpty()) {
+                searchPending = true
+                requestFrame()
+            }
+        }
         return all
             .filter { it.layer > kakao.layer && !isOwnCover(it) }
             .flatMap { it.areaRects() }
     }
 
-    private fun isOwnCover(w: AccessibilityWindowInfo): Boolean =
-        w.type == AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY && overlays?.placedRecently(w.bounds()) == true
+    private fun isOwnCover(w: AccessibilityWindowInfo): Boolean {
+        if (w.type != AccessibilityWindowInfo.TYPE_ACCESSIBILITY_OVERLAY) return false
+        val byPlace = overlays?.placedRecently(w.bounds()) == true
+        val byTitle = w.title?.toString() == OverlayController.TITLE
+        if (verbose && byTitle && !byPlace) Log.d(TAG, "own cover by title only: ${w.bounds()}")
+        return byTitle || byPlace
+    }
 
     private fun findAdNodes(root: AccessibilityNodeInfo): List<AccessibilityNodeInfo> {
         fun List<AccessibilityNodeInfo>.matching() = filter { Detect.matches(it.toCandidate(), rules) }.distinct()

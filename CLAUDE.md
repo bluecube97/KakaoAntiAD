@@ -70,7 +70,7 @@ MSI 빌드에는 WiX 5.0.2(`dotnet tool install --global wix --version 5.0.2`, `
 - **긴 Python 수정 스크립트를 Bash heredoc에 넣으면 따옴표 해석 오류로 실행되지 않을 수 있다.** scratchpad에 파일로 써서 실행한다. `re.subn`에 lambda로 넘긴 대체 문자열은 `\1`이 펼쳐지지 않는다(그래서 ARCHITECTURE의 D3 행이 한 번 `\1`로 바뀌었다). 문서를 스크립트로 고친 뒤에는 결과를 grep으로 확인한다.
 ## 인수인계
 
-**마지막 갱신: 2026-11-25**
+**마지막 갱신: 2026-11-30**
 
 ### 현재 상태
 
@@ -79,7 +79,9 @@ MSI 빌드에는 WiX 5.0.2(`dotnet tool install --global wix --version 5.0.2`, `
   - Codex 교차검증 지적 14건을 반영했다.
   - MSI·ZIP 패키징을 만들고, 개발 PC에서 설치·제거·업그레이드를 실제로 확인했다.
 - 개발 PC에는 최신 MSI가 설치되어 실행 중이다.
-- 커밋은 브랜치 `kakaotalk-ad-blocker`에 있다. 원격 저장소는 아직 없다(사용자가 만들고 푸시할 예정).
+- **원격 저장소:** https://github.com/bluecube97/KakaoAntiAD (공개, 2026-11-30 사용자 요청으로 생성).
+  작업 브랜치 `kakaotalk-ad-blocker`를 `main`으로 이름을 바꿨고 `origin/main`을 추적한다(푸시는 `git push`). 로컬 `master`는 초기 커밋뿐인 옛 브랜치다.
+  첫 푸시의 ci 실행이 통과했다(fmt·clippy·test, 약 1분).
 - **코드 서명:** SignPath Foundation 무료 오픈소스 서명을 쓰기로 했다. 워크플로·아티팩트 설정·README 정책 문구까지 준비했다(`pc/packaging/signpath/README.md`).
 - **Android 판 폐기 (2026-11-25, 사용자 결정, ARCHITECTURE D6).**
   - DNS 차단(0단계)으로는 광고 칸이 남았고, 접근성 덮개는 실기기 시험에서 덮개 위 스크롤 막힘·빠른 스크롤 때 광고 노출·카톡 테마와 다른 덮개 색이 드러났다.
@@ -90,14 +92,15 @@ MSI 빌드에는 WiX 5.0.2(`dotnet tool install --global wix --version 5.0.2`, `
 
 ### 다음 할 일
 
-1. (사용자) 공개 저장소 생성 → `kakaotalk-ad-blocker`를 `main`으로 푸시 → `v0.1.0` 태그로 첫 릴리스.
-   첫 Actions 실행(ci·release) 결과를 확인하고, 실패하면 고친다. 워크플로는 눈으로 다시 검토했다(아티팩트 경로와 SignPath 설정의 경로 일치, `Cargo.lock` 추적 확인).
+1. (사용자) `v0.1.0` 태그로 첫 릴리스. release 실행 결과를 확인하고, 실패하면 고친다.
+   워크플로는 눈으로 다시 검토했다(아티팩트 경로와 SignPath 설정의 경로 일치, `Cargo.lock` 추적 확인).
 2. (사용자) SignPath Foundation 신청 → 승인 후 secrets·vars 설정, 아티팩트 설정 등록, README의 "신청 전/심사 중" 문구 제거.
 3. Phase 2(PC hosts 옵션)는 우선순위가 낮다. 0단계 도메인 분류(`docs/PHASE0.md`)가 초판 후보다.
 
 ### 미확인·열린 문제
 
-- GitHub Actions 워크플로는 아직 한 번도 실행되지 않았다(문법 검사만 통과).
+- release 워크플로는 아직 한 번도 실행되지 않았다(ci는 통과).
+- ci 실행에 "Node.js 20 deprecated — `actions/checkout@v4`" 경고가 붙었다(지금은 Node 24로 강제 실행되어 동작한다). `checkout`·`upload-artifact`를 Node 24 대응 메이저 버전으로 올릴지 확인할 것.
 - SignPath 아티팩트 설정 XML은 SignPath 쪽 검증을 받지 않았다.
 - 재부팅 후 자동 실행, 광고 교체 때의 깜빡임, 125%·150% 배율, 프로모션 말풍선을 실제로 숨기는 장면, 로그아웃 때 잘못된 경고가 없는지, 첫 실행 알림 화면은 실제로 보지 못했다.
 - 차단 목록 파이프라인과 PC hosts 옵션(Phase 2)은 아직 착수하지 않았다.
